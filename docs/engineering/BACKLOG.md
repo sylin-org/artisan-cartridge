@@ -1,0 +1,30 @@
+# Active execution backlog
+
+Status: planning, not validated hardware. User has narrowed the first fabrication effort to F1/W1/H1/D1. Do not interpret this as deletion of the broader interface standard.
+
+| ID | Priority | Work | Exit condition |
+|---|---|---|---|
+| ACS-000 | P0 | Import the pinned legacy Git history; reproduce S02-A in isolated workspace | Ancestry and every original Git path verified; archive reconstructed; actual baseline test/build status documented |
+| ACS-010 | P0 | S02-B corner profile, entry and tolerance | A2 vs radius/lead-in variants, 50 and 220 mm witnesses, valid exports, positive capture probes and documented escape-search limits |
+| ACS-020 | P0 | Reconcile section width, bearing and registration | Explicit 220/228/232 mm datum comparison, minimum ligament study, non-bottoming lands, no unapproved dimensional freeze |
+| ACS-030 | P0 | Positive axial retention and release | Ribbon + decorative direct slide + roof/floor/caddy locks; test locked/unlocked, both mating planes, accidental pull and intended service |
+| ACS-040 | P1 | Functional fascia fixture | Rail positioning lock, captured end stops, independent cap release, actual 3010 and USB hardware envelope assumptions marked, no wiring interference |
+| ACS-050 | P1 | Printer-independent print/test pack | Slicer-oriented parts and gauges, process-specific allowances, print orientation, full-length witness, repeat-fit worksheet and estimated material |
+| ACS-060 | P1 | Wyse 5070 donor measurement | Measured board, mounting, cooler, connectors and cable envelope; report fit or fail with assumptions removed |
+| ACS-070 | P1 | Integrated inert F1 shell (S03) | All four plates, rear closure/caddy, three-piece front, overlays; assembled, exploded and extraction CAD scenes; validated nominal geometry only |
+| ACS-080 | P2 | Physical First Contact | User supplies printer or approves RFQ; measure coupons, flatness and repeated fits; record process and failures |
+| ACS-090 | P2 | Inert mechanical qualification | User-approved loads, controlled fixtures, creep/fatigue and service tests; no rated claims until evidence supports them |
+| ACS-100 | Later | Powered F1 reference and ecosystem | Actual cooling, guarding, grounding, temperature and independent service qualified; then consider multiplier variants and release |
+
+## First iteration boundaries
+
+ACS-000 then ACS-010 and ACS-020. If feasible, prototype one reversible axial lock as a separate small experiment under ACS-030. Do not claim all four retention interfaces have been completed from one successful coupon. Do not redesign S01 cosmetic styling or freeze the entire standard. Leave printer selection undecided; research is in the imported research/manufacturing/desktop-printer-f1 directory. A 256 mm or larger nominal bed is the present F1 screening target; exact printable envelope is machine/profile-specific.
+
+## User decisions and dependencies
+
+- Real donor measurements, printer acquisition/approved outsourced lot and any cost commitment.
+- Final overall footprint, supported load classes and qualification criteria.
+- Hardware and software license selection; public visibility is not licensing.
+- Visual changes to the reference exterior, if required by mechanical engineering.
+
+Autonomous work may continue on comparison studies, inert coupons, regression tooling and docs while these remain open. Never fabricate physical results or assume authorization for purchases.
