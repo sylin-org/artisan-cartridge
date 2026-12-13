@@ -20,6 +20,10 @@ Status: planning, not validated hardware. User has narrowed the first fabricatio
 
 ACS-000 then ACS-010 and ACS-020. If feasible, prototype one reversible axial lock as a separate small experiment under ACS-030. Do not claim all four retention interfaces have been completed from one successful coupon. Do not redesign S01 cosmetic styling or freeze the entire standard. Leave printer selection undecided; research is in the imported research/manufacturing/desktop-printer-f1 directory. A 256 mm or larger nominal bed is the present F1 screening target; exact printable envelope is machine/profile-specific.
 
+## Design exploration lane (continuous, within each milestone)
+
+This is a parallel lane for creative contributions, not a new gate that delays every task. Agents may investigate unexpected mechanisms, alternative joinery profiles, compliant inserts, assembly rituals, component consolidation, manufacturing efficiency, and original industrial-design details. Prefer one or two well-motivated experiments over a large catalog of untested concepts. A new candidate may outperform the accepted baseline; preserve the baseline, compare using the same test oracle and report the recommendation. Changes to accepted architecture, external interface dimensions or approved reference appearance require human acceptance of a proposed ADR before promotion. Reversible local exploration does not require prior approval.
+
 ## User decisions and dependencies
 
 - Real donor measurements, printer acquisition/approved outsourced lot and any cost commitment.
