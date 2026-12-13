@@ -1,0 +1,8 @@
+.venv/
+.work/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+# Ignore only reconstructed copies of exact legacy archives; keep the segments.
+/engineering/s01-f01/artifacts/ACS_S01_F01.zip
+/engineering/s02-first-contact/artifacts/ACS_S02_First_Contact.zip
