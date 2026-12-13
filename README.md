@@ -1,19 +1,59 @@
-# Artisan Cartridge System (ACS)
+# Artisan Cartridge System
 
 **Computing, assembled by you.**
 
-ACS is a modular physical standard for repairable, printable desktop compute cartridges. This is the new engineering workspace, prepared for Codex.
+Artisan Cartridge System (ACS) is a family of printable, repairable enclosures for the hardware you already own. Start with a single desktop computer. Add a switch, storage or a second machine. The cartridges themselves form the rack.
 
-## Start here
+[![Graphite F1 concept. A vermilion sleeve wraps around a charcoal enclosure with a sloped three-piece front and a ribbed rear.](docs/design/previews/graphite.webp)](docs/design/family/graphite.png)
 
-- [Agent engineering contract](AGENTS.md)
-- [Engineering onboarding and baseline import](docs/engineering/START_HERE.md)
-- [Prioritized engineering backlog](docs/engineering/BACKLOG.md)
-- [Evidence and acceptance protocol](docs/engineering/VALIDATION.md)
-- [First Codex task](docs/engineering/CODEX_FIRST_TASK.md)
+*Graphite · F1 design study. All illustrations here are AI-generated concepts. The first mechanical interfaces are still experimental.*
 
-## Bootstrap status
+[Explore the designs](docs/design/family/README.md) · [Browse the original six studies](docs/design/genesis/README.md) · [Start engineering](docs/engineering/START_HERE.md)
 
-The existing engineering history and CAD artifacts are preserved in [artisan-cartridge-system](https://github.com/sylin-org/artisan-cartridge-system/tree/48c563a9c4f855c2029a17d9ff384e2adf9c1088). This repository is initialized with development instructions, not yet the imported engineering snapshot. Run the pinned import described in START_HERE before modifying CAD. The import will replace this bootstrap README with the original project README and retain these instructions.
+## Give the switch a good home
 
-F1 is the first physical target. No design is released for production, no printer purchase is authorized, and no physical qualification is claimed. License selection remains pending.
+That little Ethernet switch under your desk already does its job beautifully. Imagine giving its board a fitted tray, a backplate that lines up with its ports, and eight small windows that carry its own lights to the front. Now it looks like it was born next to your computer.
+
+**A complete ACS cartridge can contain zero ACS-specific electronics and run zero ACS-specific software.**
+
+| LINK · Eight ports | TWIN · Two computers |
+|:---|:---|
+| [![LINK with two groups of four numbered activity lights](docs/design/previews/link.webp)](docs/design/family/link.png) | [![TWIN with ivory A and vermilion B keys, each with separate indicators](docs/design/previews/twin.webp)](docs/design/family/twin.png) |
+| A simple switch. The cables face the wall. The lights face you. | Two Raspberry Pis share one tray. Each gets its own controls and indicators. |
+
+Those A and B keys might remind you of the cartridge slots on an MSX, or drives A and B on an old PC. Here, each letter stands for a whole computer.
+
+F1 describes the face of the cartridge. Its depth is a separate choice. What goes inside is up to its maker.
+
+## What makes it a cartridge?
+
+The **shell** stays. Its two structural sides carry the stack. A **caddy** slides inside on guides and carries the hardware and its rear I/O plate. The **fascia** gives that hardware a face, with a removable center and two endcaps you can finish independently.
+
+In the [front-service proposal](docs/adr/proposed-f1-front-service.md), the seam across the top of Graphite marks the edge of the whole front assembly. With the machine powered down and disconnected, removing the front reveals a ribbed pad on the caddy. Pull it toward you. The design challenge is to make this just as easy in the middle of a stack.
+
+| A joint you can feel | A spare you can find |
+|:---|:---|
+| [![A short locating lug above its matching pocket on the side wall](docs/design/previews/registration.webp)](docs/design/family/registration.png) | [![Three numbered spare parts nestled inside a vermilion endcap](docs/design/previews/06-for-the-second-owner.webp)](docs/design/genesis/06-for-the-second-owner.png) |
+| Both side walls get locating pockets. The broad flats around them bear the weight. | Imagine opening an endcap years from now and finding the very part that wore out. |
+
+We want a satisfying click when a catch engages, and a little raised marker you can check in the dark. The test is simple. Disable the catch, push the caddy all the way home, and the marker must stay down.
+
+## A personal rack with personality
+
+[![A study of three stacked cartridges in vermilion, graphite and ceramic, each with a different face](docs/design/previews/05-the-colony.webp)](docs/design/genesis/05-the-colony.png)
+
+*The Colony · Three interpretations of the same silhouette.*
+
+We love the optimism of old Sony HitBit computers. A floppy drive deserved a sweeping sleeve of its own. Even the vents turned the corner. We want to bring that delight to everyday hardware, right down to the way a printed rib meets your thumb.
+
+The long-term goal is a shared mechanical interface. A completely different visual style should fit, too. [Genesis](docs/design/GENESIS.md) explains the joinery, the tactile details and the design of the first family.
+
+## Where things stand
+
+The first target is **F1 at D1**, one unit wide and high, on a nominal **40 mm vertical pitch**. The first donor candidate is the standard Dell Wyse 5070. First Contact starts with small, inert samples to test fit, capture and release. External dimensions, donor fit, cooling and loads remain unqualified. No hot swap or transport of unqualified stacks. License selection is pending.
+
+- **Have a device in mind?** Start with the [donor worksheet](docs/design/DONOR.md). A careful record of a single board revision is a useful contribution.
+- **Interested in the mechanics?** Compare the [front-service proposal](docs/adr/proposed-f1-front-service.md) with the [original engineering evidence](docs/engineering/START_HERE.md#reference-material).
+- **Ready to experiment?** Read the [backlog](docs/engineering/BACKLOG.md), [first assignment](docs/engineering/CODEX_FIRST_TASK.md) and [validation protocol](docs/engineering/VALIDATION.md). Engineering agents should also read [AGENTS.md](AGENTS.md).
+
+*Build the computer worth keeping when the computer inside it changes.*

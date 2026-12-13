@@ -4,7 +4,6 @@ Status: planning, not validated hardware. User has narrowed the first fabricatio
 
 | ID | Priority | Work | Exit condition |
 |---|---|---|---|
-| ACS-000 | P0 | Import the pinned legacy Git history; reproduce S02-A in isolated workspace | Ancestry and every original Git path verified; archive reconstructed; actual baseline test/build status documented |
 | ACS-010 | P0 | S02-B corner profile, entry and tolerance | A2 vs radius/lead-in variants, 50 and 220 mm witnesses, valid exports, positive capture probes and documented escape-search limits |
 | ACS-020 | P0 | Reconcile section width, bearing and registration | Explicit 220/228/232 mm datum comparison, minimum ligament study, non-bottoming lands, no unapproved dimensional freeze |
 | ACS-030 | P0 | Positive axial retention and release | Ribbon + decorative direct slide + roof/floor/caddy locks; test locked/unlocked, both mating planes, accidental pull and intended service |
@@ -18,9 +17,18 @@ Status: planning, not validated hardware. User has narrowed the first fabricatio
 
 ## First iteration boundaries
 
-ACS-000 then ACS-010 and ACS-020. If feasible, prototype one reversible axial lock as a separate small experiment under ACS-030. Do not claim all four retention interfaces have been completed from one successful coupon. Do not redesign S01 cosmetic styling or freeze the entire standard. Leave printer selection undecided; research is in the imported research/manufacturing/desktop-printer-f1 directory. A 256 mm or larger nominal bed is the present F1 screening target; exact printable envelope is machine/profile-specific.
+Begin with ACS-010 and ACS-020. Use the [reference index](START_HERE.md#reference-material) when comparing the original joints. If feasible, prototype one reversible axial lock under ACS-030. Record which specific interface each result covers. Keep S01 as the visual control and leave printer selection open. A 256 mm or larger nominal bed is the current screening target. Check the usable area for each machine and profile.
 
 ## Design exploration lane (continuous, within each milestone)
+
+[Genesis](../design/GENESIS.md) records the right-hand section, last-rib grip and click-and-bump witness. [One shell, many lives](../design/family/README.md) adds the front grip, paired pockets, LINK, TWIN, rear cable organizer, cooling alternatives and a possible networked UPS. Concept art establishes no qualification.
+
+| Relevant work | Comparison worth keeping |
+|---|---|
+| ACS-020 / 030 | Check both locating pockets with skins and ribbons free to move. A disabled or half-engaged catch must leave the marker down. |
+| ACS-040 / 070 | Compare [front withdrawal](../adr/proposed-f1-front-service.md) with rear service. Block access above and to either side. Check the full rear plate, grip, instrument carriers, plugs and wiring. |
+| ACS-060 | Use the [donor worksheet](../design/DONOR.md) for the Wyse. A simple switch makes a useful second test of how much of the shell can stay common. |
+| ACS-100 and beyond | Compare rear intake and floor exhaust with front intake. Evaluate network shutdown in simulation before considering shared utilities. |
 
 This is a parallel lane for creative contributions, not a new gate that delays every task. Agents may investigate unexpected mechanisms, alternative joinery profiles, compliant inserts, assembly rituals, component consolidation, manufacturing efficiency, and original industrial-design details. Prefer one or two well-motivated experiments over a large catalog of untested concepts. A new candidate may outperform the accepted baseline; preserve the baseline, compare using the same test oracle and report the recommendation. Changes to accepted architecture, external interface dimensions or approved reference appearance require human acceptance of a proposed ADR before promotion. Reversible local exploration does not require prior approval.
 

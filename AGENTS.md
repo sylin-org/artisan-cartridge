@@ -1,18 +1,17 @@
 # ACS — instructions for engineering agents
 
 ## Mission
-Artisan Cartridge System (ACS) is a mechanical form-factor standard for modular, repairable desktop compute cartridges. Standardize what connects, liberate everything else. The reference product is a printable, screwless, Sony HitBit-inspired enclosure; styling is not normative for interoperability.
+Artisan Cartridge System (ACS) develops a mechanical form factor for modular, repairable desktop hardware. Standardize what connects, liberate everything else. The reference enclosure draws on Sony HitBit computers. Styling, ACS-specific software and new electronics are optional. A fitted caddy and a passive fascia for an existing switch are a complete design contribution.
 
 ## Read first
-- README.md, docs/PROJECT_BIBLE.md, docs/specifications/{MODULES,COMPATIBILITY,REFERENCE_DESIGN}.md
-- ROADMAP.md and docs/adr/README.md; accepted decisions supersede older experiments.
-- docs/engineering/START_HERE.md and docs/engineering/BACKLOG.md (agent execution plan).
-- engineering/s01-f01/README.md (approved reference silhouette) and engineering/s02-first-contact/README.md (experimental coupon pilot).
-- Historical evidence originates in https://github.com/sylin-org/artisan-cartridge-system at commit 48c563a9c4f855c2029a17d9ff384e2adf9c1088. Verify the local baseline/import status before executing.
+- [README](README.md), [current design notebook](docs/design/family/README.md) and [proposed F1 service sequence](docs/adr/proposed-f1-front-service.md).
+- [Engineering guide](docs/engineering/START_HERE.md), [backlog](docs/engineering/BACKLOG.md) and [validation protocol](docs/engineering/VALIDATION.md).
+- The [reference index](docs/engineering/START_HERE.md#reference-material) links the original project bible, specifications, roadmap, decisions, S01-F01 silhouette and S02-A experiments. Consult the relevant evidence when comparing with that work. Leave the two repositories independent.
 
 ## Scope and invariants
 - First physical milestone is F1/W1/H1/D1 only, 40 mm nominal vertical pitch. Preserve conceptual H2/repeated-caddy compatibility without implementing multiplier variants prematurely. Provisional 220 mm footprint and 228/232 mm experimental outer widths are not released dimensions.
-- Structural side plates carry stack compression on broad lands; complementary registration must not bottom out. Direct captive roof/floor joints; square roof stops at F0, longer floor projects beneath fascia. Caddies load independently from the rear.
+- Structural side plates carry stack compression on broad lands. Locators on both sides must not bottom out. Preserve direct captive roof and floor joints.
+- For F1 service studies, compare the creator's square floor, shortened roof at F0 and full-front caddy pull with the archived square roof, projecting floor and rear-loading control. Keep the revised approach visible as a proposal until reviewed. Keep positive retention and test the complete service path.
 - Direct-sliding decorative side plates replicate the exterior docking groove; same ribbon on equally decorated or bare nodes, with positive axial retention. Do not route gravity loads through decorations or ribbons.
 - Preserve the three-piece projecting lozenge front: left and right hubcaps plus central removable cassette; each finish independent. Lateral right power button, forward LEDs, recessed I/O. Transverse accessory rails, individual tool-free position locks, retained hubcaps as secondary end stops. Keep F0, wiring, ventilation and service paths clear.
 - Ordinary enclosure assembly/service is screwless; positive mechanical capture, replaceable wear parts and accessible release over friction-only or glue. Document justified exceptions for actual donor hardware.
@@ -34,7 +33,7 @@ You are invited to be a co-designer and an independent engineering critic. The h
 1. Check repository state, latest decisions and prior evidence. Identify actual files and exact input revision; never infer geometry from concept art.
 2. Work in a new revision directory under engineering/; never overwrite approved baselines or historical rejected experiments. Define falsifiable acceptance criteria before CAD work. Use parametric source (mm, x lateral, y longitudinal, z up), exact CAD, named datums and process-specific allowances. Compare alternatives when geometry or acceptance is unresolved, including independently conceived mechanisms.
 3. Run actual build and regression checks; test intended insertion/removal, seated collisions, negative capture, tolerance extremes, ligaments, and failed-lock cases where applicable. Sampled rigid-body checks are not continuous-motion proof, FEA or load measurements. Retain failures and document missing tests. Use genuine CAD-derived renders, not generative images, as engineering evidence.
-4. Persist all necessary source, dependency versions, original input CAD, STEP/STL exports, placed assemblies, actual renders, tests/logs, dimensions and file hashes. Archive exact binaries if needed, with verified reconstruction. Don't commit virtualenvs, credentials, machine-private data or unrelated assets. Make public specs greenfield; design rationale goes in ADRs; evidence stays versioned. Update roadmap/backlog to match reality.
+4. Persist all necessary source, dependency versions, original input CAD, STEP/STL exports, placed assemblies, actual renders, tests/logs, dimensions and file hashes. Archive exact binaries if needed, with verified reconstruction. Don't commit virtualenvs, credentials, machine-private data or unrelated assets. Keep public specs current, design rationale in ADRs and evidence versioned. Update the engineering backlog to match reality.
 5. Commit each completed iteration and push to the authorized working branch when available; report commit, branch, files, actual tests, failures, blockers and user decisions needed. Never force-push or claim a remote update without verification. In a PR workflow, commit to the task branch and present it for review instead of bypassing protections.
 
 ## Safety and authority
