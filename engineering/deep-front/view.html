@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACS F1 · Room behind the display</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#202d31;--muted:#506265;--red:#b63320;--line:#c7d0cb;--paper:#fffefa;--mono:Consolas,monospace}
+body{margin:0;color:var(--ink);background:#f3f3ee;font:16px/1.45 system-ui,sans-serif}
+main{max-width:1320px;margin:auto;padding:20px clamp(12px,4vw,48px)}
+header,nav,section,ul,li,figcaption,.choice{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header,nav,figcaption{justify-content:space-between}
+header{border-top:6px solid var(--ink);padding:14px 0;font:bold 13px var(--mono);text-transform:uppercase;letter-spacing:.06em}
+header b{display:inline-block;padding:4px 14px;background:var(--red);color:white;font:bold 16px var(--mono);border-radius:14px 3px;margin-right:8px}
+small,dt,figcaption{color:var(--muted);font:bold 12px var(--mono);text-transform:uppercase;letter-spacing:.05em}
+h1{font-size:clamp(30px,4.4vw,50px);line-height:1.05;letter-spacing:-.055em;margin:10px 0}
+p,footer{color:var(--muted);font-size:15px;margin:8px 0 16px}
+nav{margin:18px 0 14px;gap:12px 20px}
+.choice{gap:5px}
+button{appearance:none;background:var(--paper);color:var(--ink);border:1px solid #aeb8b8;font:bold 14px var(--mono);padding:10px 14px;border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+button:hover{border-color:var(--red)}
+button:focus-visible{outline:3px solid #357cff;outline-offset:2px}
+#toggle[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:0 0 14px}
+dl div{padding:12px 16px;background:var(--paper)}
+dd{margin:5px 0 0;font-weight:700;font-size:clamp(18px,2.2vw,26px);letter-spacing:-.04em;line-height:1.15}
+dd small{font-size:11px}
+.fail{background:#ffede5;color:#a02c19}
+article{display:grid;grid-template-columns:1fr 1.24fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+figure{margin:0;display:flex;flex-direction:column;min-width:0;background:#e4e9e7}
+figcaption{padding:13px;background:var(--paper);color:var(--ink)}
+svg{display:block;width:100%;margin:auto;overflow:hidden;max-height:440px}
+svg text{font:bold 2.35px var(--mono);letter-spacing:.03px;text-anchor:middle}
+path{stroke-width:.17;stroke-linejoin:round;fill-rule:evenodd}
+.shell{fill:#344249;stroke:#202b30}.board{fill:#197e74;stroke:#11665f}
+.skin{fill:#647580;stroke:#344249}.pack{fill:#efb449;stroke:#9e651a}
+.wire{fill:#c4a5f4;stroke:#583993;stroke-width:.26}
+.clash{fill:#c01409}.mark{fill:none;stroke:#b31910;stroke-width:.48}
+ul{margin:0;background:var(--ink);color:white;list-style:none;padding:13px 16px;gap:7px 18px;font-size:13px}
+i{display:block;width:15px;height:10px;border-radius:4px 1px}
+#note{background:var(--paper);color:var(--ink);border-left:4px solid #197e74;padding:12px 16px;margin:14px 0}
+#note.fail{border-color:var(--red);background:#ffede5}
+footer{font-size:13px}
+@media(max-width:850px){article{grid-template-columns:1fr}dl{grid-template-columns:1fr 1fr}header{font-size:11px}button{padding:9px}ul{font-size:12px}dl div{padding:10px}dt,small,figcaption{font-size:11px}}
+@media(max-width:480px){nav{gap:10px}nav section:first-child{width:100%;justify-content:space-between}nav section:first-child small{width:100%}nav section:first-child .choice{width:100%}.choice button{flex:1;padding:10px 8px}button{font-size:13px}svg text{font-size:2.75px}}
+</style>
+</head>
+<body>
+<main>
+<header><span><b>ACS</b> Artisan Cartridge System</span><small>F1 · Fascia study</small></header>
+<h1>Room behind the display</h1>
+<p>Move the fascia forward while the 216 mm deck and the board stay put. Follow the cable around the corner, then try passing a plug through the same gap.</p>
+<nav aria-label="Compare front geometries">
+  <section><small>Projection · mm</small><div class="choice" role="group" aria-label="Fascia projection in millimetres" data-key="depth">
+    <button value="20">20</button><button value="28">28</button><button value="30">30</button><button value="36">36</button><button value="40">40</button>
+  </div></section>
+  <section><small>Pitch · mm</small><div class="choice" role="group" aria-label="Bay pitch in millimetres" data-key="pitch">
+    <button value="40">40</button><button value="50">50</button>
+  </div></section>
+  <button id="toggle" aria-pressed="false">Test 10 mm plug</button>
+</nav>
+<dl aria-live="polite">
+  <div><dt>Nominal depth</dt><dd id="total"></dd></div>
+  <div id="boardCell"><dt>Display to board</dt><dd id="boardGap"></dd></div>
+  <div id="wireCell"><dt>Display to cable</dt><dd id="wireGap"></dd></div>
+  <div id="laneCell"><dt>Side gap · 8 mm</dt><dd id="lane"></dd></div>
+</dl>
+<article>
+  <figure>
+    <figcaption><span>01 / Side · X = 0</span><span>← Front</span></figcaption>
+    <svg viewBox="-45 -54 91 58" role="img" aria-label="Centre section through the inclined front, display, cable, caddy and board envelope. Front at left.">
+      <defs>
+        <clipPath id="packClip"><path id="limit"/></clipPath>
+      </defs>
+      <g transform="scale(1 -1)">
+        <path id="s-shell" class="shell"/>
+        <path id="s-floor" fill="#ed4929" stroke="#a9331c"/>
+        <path id="s-board" class="board"/>
+        <path id="s-skin" class="skin"/>
+        <path id="s-pack" class="pack"/>
+        <path id="s-wire" class="wire"/>
+        <g clip-path="url(#packClip)" class="clash"><path id="boardClash"/><path id="wireClash"/></g>
+        <circle id="boardFlag" class="mark" cx="7" cy="31.2" r="3.3"/>
+        <circle id="wireFlag" class="mark" cx="-4" cy="16" r="4.5"/>
+      </g>
+      <g fill="white"><text x="34" id="roofName">ROOF</text><text x="27" y="-20.5">BOARD</text></g>
+      <g fill="#283c41">
+        <path d="M-35 -32L-17 -16H-9" fill="none" stroke="#513a73" stroke-dasharray=".7 .48" stroke-width=".25"/>
+        <text x="-35" y="-34">Ø6 CABLE</text>
+      </g>
+    </svg>
+  </figure>
+  <figure>
+    <figcaption><span>02 / Plan · Z = 16 mm</span><span>↑ Rear</span></figcaption>
+    <svg viewBox="-5 -50 119 95" role="img" aria-label="Top view of the right half. The cable turns into the gap between the board and the right wall. Rear at the top.">
+      <g transform="scale(1 -1)">
+        <path id="p-shell" class="shell"/>
+        <path id="p-skin" class="skin"/>
+        <path id="p-board" class="board"/>
+        <path id="p-pack" class="pack"/>
+        <path id="p-wire" class="wire"/>
+        <path id="p-plug" fill="#dc2f14" fill-opacity=".9" stroke="#881807" stroke-width=".34"/>
+      </g>
+      <text x="40" y="-26" fill="white">BOARD ENVELOPE</text>
+      <text x="86" y="6" fill="#283c41">90° TURN</text>
+      <text x="103.8" y="-24" fill="white" transform="rotate(-90 103.8 -24)">SIDE WALL</text>
+      <path d="M90 -45V-39M90 -42H98M98 -45V-39" stroke="#162032" stroke-width=".32" fill="none"/>
+      <text x="82" y="-41.2" fill="white">8 mm</text>
+    </svg>
+  </figure>
+</article>
+<ul>
+  <li><i style="background:#92a3ae"></i>Fascia</li>
+  <li><i style="background:#efb449"></i>10 mm display</li>
+  <li><i style="background:#c4a5f4"></i>Ø6 mm cable gauge</li>
+  <li><i style="background:#31a99b"></i>Board envelope</li>
+  <li><i style="background:#ed4929"></i>Caddy</li>
+</ul>
+<p id="note" role="status"></p>
+<footer>CAD sections in millimetres. Nominal depth adds the fascia projection to the 220 mm shell. Board clearance runs horizontally at Z = 31.2 mm. Cable clearance is measured perpendicular to the display from the cable centre, less its 3 mm radius. The 8 mm side gap stays fixed. These rigid gauges leave connector access, cable flex and physical fit to be tested.</footer>
+</main>
+<script>
+const data=__DATA__;
+const state={pitch:'40',depth:'36',plug:false};
+const by=id=>document.getElementById(id);
+const attr=(id,k,v)=>by(id).setAttribute(k,v);
+const text=(id,v)=>by(id).textContent=v;
+const show=(id,visible)=>attr(id,'display',visible?'inline':'none');
+const buttons=document.querySelectorAll('[data-key] button');
+function render(){
+  const {pitch,depth,plug}=state;
+  const {section,plan,boardGap,wireGap}=data[pitch+'-'+depth];
+  for(const b of buttons)b.setAttribute('aria-pressed',state[b.parentElement.dataset.key]===b.value);
+  attr('toggle','aria-pressed',plug);
+  for(const name of ['shell','board','pack','skin','floor','wire'])attr('s-'+name,'d',section[name]);
+  for(const name of ['shell','board','pack','skin','plug','wire'])attr('p-'+name,'d',plan[name]);
+  attr('limit','d',section.pack);
+  attr('boardClash','d',section.board);
+  attr('wireClash','d',section.wire);
+  show('boardFlag',boardGap<0);
+  show('wireFlag',wireGap<0);
+  show('p-plug',plug);
+  attr('roofName','y',2.7-Number(pitch));
+  text('total',(220+Number(depth))+' mm');
+  for(const [id,gap] of [['board',boardGap],['wire',wireGap]]){
+    by(id+'Cell').className=gap<0?'fail':'';
+    text(id+'Gap',gap<0?'Interference':gap.toFixed(2)+' mm');
+  }
+  text('lane',plug?'Plug blocked':'1 mm per side');
+  by('laneCell').className=plug?'fail':'';
+  by('note').className=plug||boardGap<0||wireGap<0?'fail':'';
+  const message=boardGap<0?'The display reaches into the board envelope. Increase the projection or try the taller bay.':
+    wireGap<0?'The board clears, but the display occupies part of the cable route. Try a deeper fascia.':
+    'The board and cable gauges clear the display. The bend leads into the space beside the board.';
+  text('note',message+(plug?' The 10 mm plug is 2 mm wider than the side gap. Extra front depth cannot widen this passage.':''));
+}
+for(const button of buttons)button.onclick=()=>{state[button.parentElement.dataset.key]=button.value;render()};
+by('toggle').onclick=()=>{state.plug=!state.plug;render()};
+render();
+</script>
+</body>
+</html>

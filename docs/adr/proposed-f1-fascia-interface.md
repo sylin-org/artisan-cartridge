@@ -6,6 +6,8 @@
 
 A maker should be able to print a simple one-piece nose today and fit a display with two pluggable lozenge caps next year. The shell should accept both with exactly the same gesture.
 
+Let the face project farther forward for electronics while holding the diagonal seam, shell and caddy in place. The [depth study](../../engineering/deep-front/README.md) proposes a 36 mm projection for the next display fixture. Separate the cable route from the connector access space. A terminated lead may need an open channel and a disconnect behind an end cap. Check the installed front, first release and complete removal with real hardware before fixing the depth.
+
 [![ORBIT 03 showing a render in progress on a narrow display between the Graphite endcaps](../design/previews/orbit.webp)](../design/family/orbit.png)
 
 *ORBIT · A display module behind the inclined face. Both images are concept illustrations. No panel, dimensions or clip geometry have been selected.*

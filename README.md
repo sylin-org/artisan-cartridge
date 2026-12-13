@@ -16,6 +16,8 @@ Artisan Cartridge System (ACS) is a family of printable, repairable enclosures f
 
 **Where does the grip go?** [Look inside the fascia](engineering/long-floor/README.md). Compare two deck lengths on the same rails, uncover the ribbed grip and see how a deeper display affects the space for a board.
 
+**Follow the cable.** [Vary the fascia depth](engineering/deep-front/README.md) while the caddy stays put. Look from the side and above to see where the display, cable and plug fit.
+
 ## Give the switch a good home
 
 That little Ethernet switch under your desk already does its job beautifully. Imagine giving its board a fitted tray, a backplate that lines up with its ports, and eight small windows that carry its own lights to the front. Now it looks like it was born next to your computer.
