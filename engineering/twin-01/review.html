@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TWIN · ACS F1 caddy</title>
+<style>
+__BASE_CSS__
+.choices{margin:14px 0 12px}
+h1{font-size:clamp(30px,3.5vw,44px)}
+.stage{overflow:hidden}
+.hint{font-size:12px}
+.tools button{padding:9px 10px}
+.tools .gap{min-width:0}
+.tools button:focus-visible{outline-color:#ffbf69}
+#motion[hidden]{display:none}
+#legend{margin-bottom:16px}
+#travel{height:24px;margin-top:4px}
+#travelOut{min-width:6ch;text-align:right}
+#count{letter-spacing:.1em}
+.lead{max-width:62em}
+@media(max-width:800px){
+  main{padding-top:12px}
+  .tools{padding:8px 6px}
+  .tools button{padding:8px 6px;font-size:12px}
+  .hint{font-size:11px}
+  .choices nav{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .choices button{text-align:left}
+}
+</style>
+</head>
+<body>
+<main>
+<header><span class="label"><b class="logo">ACS</b> Artisan Cartridge System</span><small>Workbench &nbsp; / &nbsp; F1 · TWIN 01</small></header>
+<h1>Two boards, one caddy</h1>
+<p class="lead">Inspect the mounts and rear openings for two Raspberry Pi 4 Model B boards. Slide the complete assembly out through the front.</p>
+<div class="row choices">
+<nav id="scenes" aria-label="Choose an inspection"></nav>
+<small>Mechanical concept</small>
+</div>
+<div class="grid">
+<section aria-label="Interactive model">
+<div class="stage">
+<canvas tabindex="0" aria-label="TWIN caddy. Drag or use arrow keys to turn. Plus and minus zoom. Home resets the current inspection."></canvas>
+<span class="tag" id="id"></span>
+<span class="hint">Drag to turn &nbsp; / &nbsp; Scroll to zoom</span>
+</div>
+<div class="tools" role="group" aria-label="Camera">
+<button id="angled">3D</button><button id="rear">Rear</button><button id="front">Front</button><button id="side">Side</button><button id="top">Top</button>
+<span class="gap"></span><button id="less" aria-label="Zoom out">−</button><button id="more" aria-label="Zoom in">+</button><button id="reset">Reset</button>
+</div>
+</section>
+<aside>
+<div class="label" id="count"></div>
+<h2 id="title" aria-live="polite"></h2>
+<p id="note"></p>
+<ul id="legend"></ul>
+<div class="motion" id="motion" hidden>
+<div class="row"><label for="travel"><strong>Pull forward</strong></label><output id="travelOut" for="travel"></output></div>
+<input type="range" min="0" max="232" step="1" value="0" id="travel">
+<div class="scale"><span>Seated</span><span>232 mm</span></div>
+</div>
+<p id="task"></p>
+</aside>
+</div>
+<footer><strong>Reference geometry only.</strong> This view uses the exported CAD meshes. Boards, plugs and power leads are simplified envelopes. Hardware fit, cable flexibility and retention remain unverified. The slider illustrates straight travel. Disconnect external cables before service.</footer>
+<noscript>Enable JavaScript in a local browser to inspect the caddy.</noscript>
+</main>
+<script>
+'use strict';
+const meshes=__MESHES__;
+const by=id=>document.getElementById(id);
+const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d');
+const colors={caddy:'#e43b22',shell:'#435057',board:'#167264',metal:'#acbbc1',lead:'#df9411'};
+const material=name=>colors[name]?name:(colors[name.slice(2)]?name.slice(2):'metal');
+const legend={caddy:'Caddy and rear plate',board:'Board outlines',metal:'Connector housings',lead:'Proposed power paths',shell:'Fixed shell'};
+const all=Object.keys(meshes),loaded=all.filter(name=>name!=='shell');
+const scenes=[
+  ['01  TWIN','A and B travel together',
+   'Each board brings Ethernet and two USB stacks to the rear. The gold paths show how the side-facing USB-C inputs could reach the same plate.',
+   'Choose Top to see A on the left and B on the right, with the grip toward you.',loaded,'angled'],
+  ['02  Bare caddy','The board sets the pattern',
+   'With the electronics lifted away, follow each group of mounting bosses to its own openings in the backplate.',
+   'Turn the tray to see the two reinforced push areas near the runners. The ribbed pull pad sits at the opposite end.',['caddy'],'angled'],
+  ['03  Rear ports','Read from the back',
+   'From the rear, B is on the left and A is on the right. Follow the raised line from power to its own Ethernet and USB ports. Feel two bars for B and one for A.',
+   'PWR marks a proposed rear receptacle. A right-angle lead would connect it to the USB-C input on the side of each board.',loaded,'rear'],
+  ['04  Withdrawal','Follow the moving plate',
+   'The shell stays in place as the caddy carries both boards, the rear plate and the proposed power paths toward the front.',
+   'Try Side and pull the tray out. Watch the top of the rear plate pass under the shortened roof.',all,'angled']
+];
+const views=['angled','rear','front','side','top'];
+let index=0,yaw,pitch,zoom=1,queued=false,preset='angled';
+const buttons=scenes.map(([name],i)=>{
+  const b=document.createElement('button');
+  b.textContent=name;by('scenes').append(b);b.onclick=()=>select(i);return b;
+});
+function select(i){
+  index=i;
+  const [name,title,note,task,parts,initial]=scenes[i];
+  buttons.forEach((b,n)=>b.setAttribute('aria-pressed',i===n));
+  by('count').textContent='F1 / '+name;
+  for(const [key,value] of Object.entries({title,note,task}))by(key).textContent=value;
+  by('motion').hidden=i!==3;
+  by('travel').value=i===3?112:0;
+  by('legend').replaceChildren();
+  for(const type of new Set(parts.map(material))){
+    const li=document.createElement('li'),swatch=document.createElement('i');
+    swatch.style.background=colors[type];li.append(swatch,legend[type]);by('legend').append(li);
+  }
+  view(initial);
+}
+function view(name){
+  preset=name;zoom=1;
+  [yaw,pitch]={angled:index===3?[.87,.42]:[Math.PI-.45,.62],
+               rear:[Math.PI,0],front:[0,0],side:[Math.PI/2,0],top:[0,Math.PI/2]}[name];
+  draw();
+}
+views.forEach(name=>by(name).onclick=()=>view(name));
+by('reset').onclick=()=>select(index);
+__INTERACTION__
+by('travel').oninput=draw;
+window.addEventListener('resize',draw);
+function draw(){
+  const distance=Number(by('travel').value);
+  by('travelOut').textContent=distance+' mm';
+  by('travel').setAttribute('aria-valuetext',distance+' millimetres forward');
+  by('id').textContent='TWIN  /  '+['A + B','Bare caddy','Rear plate',distance+' mm forward'][index];
+  views.forEach(name=>by(name).setAttribute('aria-pressed',name===preset));
+  if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;render()})}
+}
+function render(){
+  const ratio=Math.min(2,1400/canvas.clientWidth);
+  const w=canvas.width=Math.round(canvas.clientWidth*ratio);
+  const h=canvas.height=Math.round(canvas.clientHeight*ratio);
+  if(!w||!h)return;
+  const pixels=ctx.createImageData(w,h),rgba=pixels.data;
+  const depth=new Float32Array(w*h).fill(-Infinity);
+  const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+  let xmin=Infinity,ymin=Infinity,xmax=-Infinity,ymax=-Infinity;
+  const parts=scenes[index][4].map(name=>{
+    const {vertices,faces}=meshes[name];
+    const moving=index===3&&name!=='shell';
+    const travel=moving?Number(by('travel').value):0;
+    const span=moving?Number(by('travel').max):0;
+    const points=vertices.map(([x,y,z])=>{
+      const d=x*sy-y*cy,u=x*cy+y*sy,v=d*sp-z*cp;
+      // Fit the union of both end positions. The shell stays put during travel.
+      xmin=Math.min(xmin,u,u-span*sy);xmax=Math.max(xmax,u,u-span*sy);
+      ymin=Math.min(ymin,v,v+span*cy*sp);ymax=Math.max(ymax,v,v+span*cy*sp);
+      return [u-travel*sy,v+travel*cy*sp,(d+travel*cy)*cp+z*sp];
+    });
+    const rgb=colors[material(name)].slice(1).match(/../g).map(s=>parseInt(s,16));
+    return {points,faces,rgb};
+  });
+  const scale=zoom*Math.min(.90*w/(xmax-xmin),.77*h/(ymax-ymin));
+  __RASTER__
+  if((index===0||index===2)&&preset==='rear'&&zoom===1){
+    // Rear view reverses X. Label the centers of the actual rear faces,
+    // including the last cross-section of each side-facing power route.
+    const unit=Math.min(ratio,w/460);
+    const X=x=>(-x-(xmin+xmax)/2)*scale+w/2;
+    const cap=h/2-(ymax-ymin)*scale/2;
+    const base=h-cap;
+    const font=Math.min(13*unit,scale*4.0);
+    ctx.save();
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.lineWidth=1.4*unit;
+    for(const side of ['A','B']){
+      const group=[];
+      for(const [part,label] of [['usb2','USB2'],['usb3','USB3'],['lan','LAN'],['lead','PWR']]){
+        const verts=meshes[side+'-'+part].vertices;
+        const back=verts.reduce((y,p)=>Math.max(y,p[1]),-Infinity);
+        const xs=verts.filter(p=>p[1]>back-.001).map(p=>p[0]);
+        const x=X((Math.min(...xs)+Math.max(...xs))/2);
+        group.push(x);
+        ctx.strokeStyle='#4a5354';ctx.fillStyle='#202829';
+        ctx.beginPath();ctx.moveTo(x,base+6*unit);ctx.lineTo(x,base+20*unit);ctx.stroke();
+        ctx.font='bold '+font+'px Consolas,monospace';
+        ctx.fillText(label,x,base+33*unit);
+      }
+      const a=Math.min(...group)-10*unit,b=Math.max(...group)+10*unit;
+      ctx.strokeStyle=ctx.fillStyle='#a32c19';
+      ctx.beginPath();ctx.moveTo(a,cap-12*unit);ctx.lineTo(b,cap-12*unit);ctx.stroke();
+      ctx.font='bold '+16*unit+'px Consolas,monospace';
+      ctx.fillText('BOARD '+side,(a+b)/2,cap-29*unit);
+    }
+    ctx.restore();
+  }
+}
+select(0);
+</script>
+</body>
+</html>

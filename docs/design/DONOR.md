@@ -4,6 +4,8 @@ Copy this page into a design note for a specific model and board revision. A goo
 
 [See LINK and TWIN](family/README.md) · [Front-service proposal](../adr/proposed-f1-front-service.md) · [Validation protocol](../engineering/VALIDATION.md)
 
+The [TWIN example](../../engineering/twin-01/README.md) shows how one board drawing places the mounts and the matching backplate openings together. The [Wyse survey](../../engineering/twin-01/wyse-5070.md) shows what remains to be measured when only a service manual is available.
+
 ## Identify the donor
 
 | Field | Record |

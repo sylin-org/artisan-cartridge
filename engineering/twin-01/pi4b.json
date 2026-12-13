@@ -1,0 +1,29 @@
+{
+  "name": "Raspberry Pi 4 Model B, mechanical reference",
+  "source": "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-mechanical-drawing.pdf",
+  "source_note": "Rotated 90 degrees counterclockwise in plan. The drawing is approximate. No physical donor measured.",
+  "outline_mm": [56, 85, 3],
+  "holes_mm": [[3.5, 3.5], [52.5, 3.5], [3.5, 61.5], [52.5, 61.5]],
+  "hole_diameter_mm": 2.7,
+  "rear": {
+    "usb2": {"x": 9, "trial_whd": [13.4, 16, 17]},
+    "usb3": {"x": 27, "trial_whd": [13.4, 16, 17]},
+    "lan": {"x": 45.75, "trial_whd": [16, 13.5, 21]}
+  },
+  "right_power_y_mm": 11.2,
+  "trial": {
+    "pcb_thickness": 1.6,
+    "rear_overhang": 3,
+    "support_height": 6.5,
+    "support_diameter": 5.8,
+    "pilot_diameter": 2,
+    "panel_allowance_each_side": 0.8,
+    "power_housing_whd": [9, 3.2, 7],
+    "power_overhang": 1.5,
+    "power_plug_end_from_edge": 12,
+    "bend_radius": 10,
+    "cable_diameter": 4.2,
+    "panel_power_whd": [11, 6, 12],
+    "positions_from_front": {"A": -85, "B": 1.5}
+  }
+}

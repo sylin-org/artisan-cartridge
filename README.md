@@ -12,6 +12,8 @@ Artisan Cartridge System (ACS) is a family of printable, repairable enclosures f
 
 **Try the working CAD study.** [Review the sloping front](engineering/delta-front/README.md) or double-click `ACS.cmd` in a checkout. The red diagonal shows where each wall meets the removable fascia. Turn the shell, pull out the floor, slide back the joining ribbons and compare 40 mm with 50 mm. The offline review runs in a browser.
 
+**Give that floor a job.** [Inspect the TWIN caddy](engineering/twin-01/README.md) with two Raspberry Pi 4B board outlines. Take the electronics away to see the mounting pattern, trace the two power paths from behind, then slide the whole assembly out through the front.
+
 ## Give the switch a good home
 
 That little Ethernet switch under your desk already does its job beautifully. Imagine giving its board a fitted tray, a backplate that lines up with its ports, and eight small windows that carry its own lights to the front. Now it looks like it was born next to your computer.
