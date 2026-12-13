@@ -13,7 +13,7 @@ The [earlier front-service study][front] placed a concealed release below the ca
 | Feature | Pinned control | Proposed comparison |
 |---|---|---|
 | Plan view | Square roof ending at F0. Floor projects beyond it. | Square floor. Roof shares its width and rear edge, stopping short at F0. |
-| Fascia | Three-piece lozenge with independently serviceable center cassette and endcaps. | Keep all three pieces. The full front, including the return over the grip, clears the caddy path for service. |
+| Fascia | Three-piece lozenge with independently serviceable center cassette and endcaps. | Keep the three-piece reference. Compare a [one-piece front with the same attachment](proposed-f1-fascia-interface.md). In both cases the full front, including the return over the grip, clears the caddy path for service. |
 | Caddy | Load and withdraw independently from the rear. | Withdraw through the front. Check rear loading and front reinsertion separately before choosing a return path. |
 
 At the same plate width, moving the square to the floor costs usable roof depth. Measure the space needed for fingers, captive joints, wiring and the donor before choosing the setback. Keep the 40 mm nominal pitch. No plan dimension is frozen.

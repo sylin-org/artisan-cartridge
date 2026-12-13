@@ -26,6 +26,7 @@ Begin with ACS-010 and ACS-020. Use the [reference index](START_HERE.md#referenc
 | Relevant work | Comparison worth keeping |
 |---|---|
 | ACS-020 / 030 | Check both locating pockets with skins and ribbons free to move. A disabled or half-engaged catch must leave the marker down. |
+| ACS-040 | Cross-fit [one-piece and modular fascias](../adr/proposed-f1-fascia-interface.md) on the same fixture. Use a dummy ultrawide panel to check independent cap retention, cable access and supported removal. |
 | ACS-040 / 070 | Compare [front withdrawal](../adr/proposed-f1-front-service.md) with rear service. Block access above and to either side. Check the full rear plate, grip, instrument carriers, plugs and wiring. |
 | ACS-060 | Use the [donor worksheet](../design/DONOR.md) for the Wyse. A simple switch makes a useful second test of how much of the shell can stay common. |
 | ACS-100 and beyond | Compare rear intake and floor exhaust with front intake. Evaluate network shutdown in simulation before considering shared utilities. |

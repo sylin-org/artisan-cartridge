@@ -25,9 +25,17 @@ Those A and B keys might remind you of the cartridge slots on an MSX, or drives 
 
 F1 describes the face of the cartridge. Its depth is a separate choice. What goes inside is up to its maker.
 
+## A screen of its own
+
+[![ORBIT 03, a Graphite cartridge with an ultrawide screen in its sloping fascia showing a render at 74%](docs/design/previews/orbit.webp)](docs/design/family/orbit.png)
+
+*ORBIT · Which machine is rendering? How far has it got? You can tell from your chair.*
+
+The screen sits between two pluggable lozenge endcaps. Keep the power button you like, change the display, or fit a simple one-piece nose. [See the fascia in pieces](docs/adr/proposed-f1-fascia-interface.md). Both versions should click into the same shell the same way.
+
 ## What makes it a cartridge?
 
-The **shell** stays. Its two structural sides carry the stack. A **caddy** slides inside on guides and carries the hardware and its rear I/O plate. The **fascia** gives that hardware a face, with a removable center and two endcaps you can finish independently.
+The **shell** stays. Its two structural sides carry the stack. A **caddy** slides inside on guides and carries the hardware and its rear I/O plate. The **fascia** gives that hardware a face. On the modular version you can finish each of its three pieces independently.
 
 In the [front-service proposal](docs/adr/proposed-f1-front-service.md), the seam across the top of Graphite marks the edge of the whole front assembly. With the machine powered down and disconnected, removing the front reveals a ribbed pad on the caddy. Pull it toward you. The design challenge is to make this just as easy in the middle of a stack.
 

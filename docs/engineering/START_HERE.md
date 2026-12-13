@@ -10,6 +10,8 @@ The first physical scope is F1 / W1 / H1 / D1 at a nominal 40 mm vertical pitch.
 
 The [front-service proposal](../adr/proposed-f1-front-service.md) describes the creator's revised direction. Compare a square floor, shorter roof and forward pull against the earlier square roof and rear service. Preserve the three-piece front, broad structural side bearing and clearance beneath the locating lugs in both studies. Record any interface decision explicitly. An illustration cannot determine a dimension.
 
+For ACS-040, the [shared fascia proposal](../adr/proposed-f1-fascia-interface.md) compares a one-piece front with independently pluggable caps and an ultrawide display. Use the same shell fixture and release path.
+
 ## Reference material
 
 The [engineering archive](https://github.com/sylin-org/artisan-cartridge-system/tree/48c563a9c4f855c2029a17d9ff384e2adf9c1088) is a separate reference. Consult the parts relevant to the work. A checkout is optional. No history merge is required.

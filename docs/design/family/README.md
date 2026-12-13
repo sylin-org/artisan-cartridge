@@ -6,7 +6,7 @@
 
 What should survive when the computer inside changes? Start with the machine you can feel under your hand. The seam tells you what opens. The grip tells you where to pull. A worn catch has a part number. A different maker can give the next board a home in the same shell.
 
-These are design intentions and experiments for review. The five illustrations are AI-generated concept art. Click a picture for its original PNG. The [checksum list](SHA256SUMS) identifies the originals. Use the [engineering records](../../engineering/START_HERE.md) for geometry and evidence.
+These are design intentions and experiments for review. The seven illustrations are AI-generated concept art. Click a picture for its original PNG. The [checksum list](SHA256SUMS) identifies the originals. Use the [engineering records](../../engineering/START_HERE.md) for geometry and evidence.
 
 ## The smallest useful standard
 
@@ -68,7 +68,19 @@ Give two Raspberry Pis separate controls and status indicators. Carry each lette
 
 Try asking someone to restart B while A is busy. Can they identify the right key without hesitation? Does touching B disturb A? Independent control needs its own verification. With a shared tray, removing either board still means shutting down and disconnecting both.
 
-## 05 / Around the back
+## 05 / ORBIT
+
+[![A flush ultrawide status screen with a pixel planet, job name and amber progress bar](../previews/orbit.webp)](orbit.png)
+
+Give each machine a tiny ultrawide screen of its own. The dark panel follows the slope of the cassette and the red power cap still turns the corner. From across the desk you can see which machine is working. Up close you can read the job and its progress. On TWIN, imagine the left and right halves of the same glass belonging to A and B.
+
+[![A single bridge, the two detached lozenge caps and the unlit display cassette](../previews/bridge.webp)](bridge.png)
+
+The trick is behind the glass. Put the locating surfaces and clips on a rigid bridge. Let the two caps and the center plug into it independently. Give a one-piece fascia the same attachment geometry on its back. A person changing the whole front should feel the very same click with either version.
+
+The [shared fascia proposal](../../adr/proposed-f1-fascia-interface.md) explores a supported pause to unplug the screen, a test for a missing endcap and a gauge a second maker could use to check fit.
+
+## 06 / Around the back
 
 The **backplate** travels with the caddy and fits its board. A possible **rear fascia**, affectionately the *Backsia*, gives several different boards the same facilities at the rear. Try it first as a removable cable comb with numbered parking clips. Power down and disconnect both boards, park the A and B leads in order, change the shared caddy, and see whether every cable finds its way home.
 
@@ -80,7 +92,7 @@ Compare the earlier [front intake proposal](https://github.com/sylin-org/artisan
 
 Could the roof below complete that duct? Test a self-contained duct alongside it. Account for a lone unit on a desk, the bottom of a stack, and a cartridge in the middle of a 3 × 3 array. Check the effect of removing a neighboring fascia, blocking a slot or stopping one fan. Watch for a shortcut around the heat sink, hot air reaching the next intake and noise at the narrow exit. Fan clearance at a 40 mm pitch is an open question. Preserve the donor's cooling while investigating.
 
-## 06 / A personal rack for the agentic age
+## 07 / A personal rack for the agentic age
 
 Picture eight thin clients around a ninth instrument cartridge. A task lands on one machine. Another reads a file. Two more take work. A small map shows you which one is busy and, when you walk round the back, which cable belongs to it. Let observable activity drive the display. Give stale data an *unknown* state and give every light an off setting. A passive cartridge belongs here just as much.
 
