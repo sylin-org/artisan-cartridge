@@ -6,7 +6,7 @@
 
 What should survive when the computer inside changes? Start with the machine you can feel under your hand. The seam tells you what opens. The grip tells you where to pull. A worn catch has a part number. A different maker can give the next board a home in the same shell.
 
-These are design intentions and experiments for review. The seven illustrations are AI-generated concept art. Click a picture for its original PNG. The [checksum list](SHA256SUMS) identifies the originals. Use the [engineering records](../../engineering/START_HERE.md) for geometry and evidence.
+These are design intentions and experiments for review. The nine illustrations are AI-generated concept art. Click a picture for its original PNG. The [checksum list](SHA256SUMS) identifies the originals. Use the [engineering records](../../engineering/START_HERE.md) for geometry and evidence.
 
 ## The smallest useful standard
 
@@ -79,6 +79,16 @@ Give each machine a tiny ultrawide screen of its own. The dark panel follows the
 The trick is behind the glass. Put the locating surfaces and clips on a rigid bridge. Let the two caps and the center plug into it independently. Give a one-piece fascia the same attachment geometry on its back. A person changing the whole front should feel the very same click with either version.
 
 The [shared fascia proposal](../../adr/proposed-f1-fascia-interface.md) explores a supported pause to unplug the screen, a test for a missing endcap and a gauge a second maker could use to check fit.
+
+### ECLIPSE · One continuous lens
+
+| At rest | At work |
+|---|---|
+| [![Unlit smoked wraparound visor with a narrow vermilion lip](../previews/eclipse-dark.webp)](eclipse-dark.png) | [![Front load trace and temperature gauge on the right return](../previews/eclipse.webp)](eclipse.png) |
+
+Try a one-piece smoked faceplate over three independently replaceable flat displays. Give the ultrawide the front and each small display a side return. Keep the bends dark to hide the edges. The tiny red key behind the lens is an alternate placement to test for reach and interference during removal.
+
+An optional ESP32 could render read-only health data locally. Let an owner assign each panel a role. Repeat critical information on the front when a neighbor obscures a side. Test stale input, a dark mode, off-axis legibility, internal reflections and whether the panel outlines disappear when unlit. The pictured readings are illustrative. Keep the shared clips, grip access and supported disconnect in the comparison.
 
 ## 06 / Around the back
 
