@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caddy Lab · Artisan Cartridge System</title>
+<style>
+:root{--paper:#f5f3ed;--ink:#1f2627;--line:#cecfc6;--hot:#be361c;--cool:#006557;--muted:#56605f;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:1140px;margin:auto;padding:24px clamp(14px,4vw,52px) 36px}
+header, .line{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+header{border-top:7px solid var(--ink);padding-top:12px}
+.logo{display:inline-block;font:bold 15px var(--mono);letter-spacing:.07em}
+.logo b{display:inline-block;background:var(--hot);color:#fff;letter-spacing:-.02em;padding:4px 12px;margin-right:8px;border-radius:12px 3px}
+.small,h2,.label{font:bold 12px/1.35 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.small{color:var(--muted)}
+h1{letter-spacing:-.055em;font-size:clamp(32px,5vw,54px);line-height:1;margin:22px 0 8px}
+h2{margin:0 0 12px}
+p{margin:6px 0 12px}
+.subtitle{color:var(--muted);max-width:72ch}
+#examples,.group{display:flex;flex-wrap:wrap;gap:6px}
+#examples{margin:18px 0}
+button,select,input{color:inherit;font:inherit;border:1px solid #acb1aa;border-radius:4px;padding:8px;background:#fffef9;min-height:39px;min-width:0;max-width:100%}
+button{cursor:pointer;font:bold 13px var(--mono);border-radius:3px;padding:8px 11px}
+button:hover,select:hover{border-color:var(--ink);background:#e8e7df}
+button[aria-pressed="true"]{color:white;background:var(--ink);border-color:var(--ink)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #147bdf;outline-offset:2px}
+input, .num{font:15px var(--mono);font-variant-numeric:tabular-nums}
+input{width:100%;padding:7px 4px 7px 8px}
+select{font-size:15px;text-overflow:ellipsis}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.13fr);gap:20px;align-items:start}
+.controls{border:1px solid var(--line);background:#faf9f4;padding:18px}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+label{font:bold 13px system-ui,sans-serif}
+label input{display:block;margin-top:4px}
+.slot{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px;align-items:center;margin:10px 0}
+.badge{color:white;background:#126a5d;font:bold 15px var(--mono);border-radius:3px;width:26px;line-height:28px;text-align:center;display:inline-block}
+.b{background:#3b5473}.c{background:#864529}
+.slot small{grid-column:2/-1;color:var(--muted);font:13px var(--mono);margin-top:-3px}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.plate{background:var(--ink);color:#fffef5;border-radius:3px;padding:16px 18px}
+#plan{display:block;width:100%;height:clamp(298px,40vw,410px)}
+#bound{font:bold clamp(21px,3vw,29px) var(--mono);letter-spacing:-.055em}
+#status{font:bold 13px var(--mono);background:#abebcf;color:#193a34;padding:4px 8px;border-radius:3px}
+#status.bad{background:#ffb29d;color:#572210}
+#deltas{font:14px var(--mono);border-top:1px solid #58605f;padding-top:12px;display:flex;flex-wrap:wrap;gap:6px 20px}
+.over{color:#ffb29d}
+.lite{color:var(--muted);font-size:14px;line-height:1.45}
+.lite:last-child{margin-bottom:0}
+#height{font-size:14px;margin:12px 0 0}
+#height strong{color:#ffe2a5}
+.sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px;margin:12px 0}
+.source{border-top:3px solid var(--ink);padding:12px 0}
+.source .num{font-size:14px;display:block;margin:10px 0 4px}
+a{color:#005e55;text-decoration-thickness:1px;text-underline-offset:3px}
+footer{border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:830px){.grid{grid-template-columns:1fr}.controls{padding:14px}#plan{height:330px}main{max-width:640px}.slot{gap:6px}}
+@media(max-width:400px){.row{gap:5px}button{padding:7px}select{font-size:14px} .group button{font-size:12px} .slot{grid-template-columns:22px minmax(0,1fr) auto} .badge{width:22px}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="logo"><b>ACS</b> ARTISAN CARTRIDGE SYSTEM</span><span class="small">F1 / D1 &nbsp; · &nbsp; 01 / PLAN STUDY</span></header>
+<h1>Caddy Lab</h1>
+<p class="subtitle">Which boards can share one rear edge? Try a layout, change the space between boards, then check which dimensions are still missing. All distances are in millimetres.</p>
+<nav id="examples" aria-label="Example layouts"></nav>
+<div class="grid">
+<section class="controls">
+<h2>01 &nbsp; Available rectangle</h2>
+<div class="group" id="gauges"></div>
+<div class="row">
+<label>Width<input id="width" type="number" value="180" min="50" max="250" step="any"></label>
+<label>Depth<input id="depth" type="number" value="180" min="50" max="250" step="any"></label>
+<label>Height limit<input id="limit" type="number" value="25" min="1" max="90" step="any"></label>
+</div>
+<p class="lite">Try 25 above the earlier payload base or 32 for the entire shell gap. F1 pitch is 40 including the structure.</p>
+<hr>
+<h2>02 &nbsp; Hardware along rear edge</h2>
+<div id="slots"></div>
+<hr>
+<h2>03 &nbsp; Space around hardware</h2>
+<div class="row" style="grid-template-columns:1fr 1fr">
+<label>Outer inset per edge<input id="margin" type="number" value="2" min="0" max="24" step="any"></label>
+<label>Gap between items<input id="gap" type="number" value="6" min="0" max="50" step="any"></label>
+</div>
+<p class="lite" id="coverage"></p>
+</section>
+<div>
+<section class="plate" aria-label="Layout results" aria-live="polite">
+<div class="line"><span class="label">Required plan</span><span id="status"></span></div>
+<div id="bound"></div>
+<svg id="plan" viewBox="0 0 400 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Top view of available space and selected rectangles"></svg>
+<div id="deltas"></div>
+<div id="height"></div>
+</section>
+<p class="lite">Dashed outline includes the outer inset. The thin grid marks 10 mm. Rotating a rectangle swaps its dimensions. Verify the actual port edge, plugs, cooler, mounts and removal path on the donor.</p>
+</div>
+</div>
+<hr>
+<h2>04 &nbsp; What the manufacturers measured</h2>
+<div class="sources" id="sources"></div>
+<footer class="lite">Experimental plan study · 13 Dec 2026 · Source links open online. All calculations run locally. No assembly is qualified by this comparison.</footer>
+</main>
+<script id="donors" type="application/json">[["pi5","Raspberry Pi 5","board",85.0,56.0,null,"Mechanical drawing. 58 × 49 mm hole spacing. USB and Ethernet on short edge. Check side exits.","https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-mechanical-drawing.pdf"],["x4","Radxa X4","board",85.0,56.0,null,"N100. Section 4 shows 58 × 49 mm hole spacing. Verify component keep-outs and cooler.","https://dl2.radxa.com/x/x4/radxa_x4_product_brief_Revision_1.1.pdf#page=7"],["x5","Radxa X5","board",85.0,56.0,null,"x86 SBC. Verify hole pattern for this revision.","https://docs.radxa.com/en/x/x5"],["mars","Milk-V Mars","board",85.0,56.0,null,"RISC-V SBC. Check the actual revision against its drawing.","https://milkv.io/docs/mars/overview"],["r6s","FriendlyELEC NanoPi R6S","board",90.0,62.0,null,"Gateway example. PCB thickness 1.6 mm excludes the parts and cooling.","https://wiki.friendlyelec.com/wiki/index.php/NanoPi_R6S"],["iota","LattePanda IOTA","board",88.0,70.0,19.0,"Approximate component height. Vendor asks for at least 13 mm below board for active cooling. Check shared datums before adding.","https://docs.lattepanda.com/content/iota_edition/migration_guide_v1_to_iota/"],["pico","AAEON PICO-MTU4","board",100.0,72.0,null,"Pico-ITX. PCB rectangle only. Compare assembly and cooling drawings in section 2.1.","https://data-us.aaeon.com/DOWNLOAD/MANUAL/PICO-MTU4%20Manual%201st%20Ed.pdf#page=20"],["rock5b","Radxa ROCK 5B","board",100.0,75.0,null,"RK3588 SBC. Similar to a Pico-ITX outline but 3 mm deeper in this view.","https://docs.radxa.com/en/rock5/rock5b/getting-started/introduction"],["rock5t","Radxa ROCK 5T","board",110.0,82.0,null,"RK3588 SBC. Verify connector and expansion envelopes.","https://docs.radxa.com/en/rock5/rock5t/getting-started/introduction"],["mu","LattePanda Mu Mini carrier","carrier",110.0,94.0,null,"DFR1293. Add the compute module and cooling. A module outline alone is insufficient.","https://www.dfrobot.com/product-3155.html"],["nuc13","Intel NUC 13 Pro","board",101.6,104.1,27.07,"AN / LC TPS figures 15–16. Nominal plan W × D. Height from drawing, not a complete cable envelope.","https://www.intel.com/content/dam/support/us/en/documents/intel-nuc/NUC13AN_NUC13LC_TechProdSpec.pdf#page=43"],["nuc14","ASUS NUC 14 Pro","assembly",101.6,107.5,29.53,"NUC14RV TPS figures 17–18. Width × HDMI-to-USB-C depth. Thermal module to M.2 peg. Excludes installed cables.","https://dlcdnets.asus.com/pub/ASUS/NUC/TPS/NUC14_Pro_ProPlus_TPS_1.4_20250113.pdf?model=NUC14RVBU5#page=43"],["as4","ASRock Industrial 4X4-8840U","assembly",104.0,102.0,36.0,"Listed 4×4 board product. Verify orientation and assembly options.","https://www.asrockind.com/en-gb/4X4-8840U"],["as97","ASRock Industrial NUC-N97/D5","assembly",104.0,102.0,36.0,"Manufacturer form-factor line. Verify cooling and the port edge.","https://www.asrockind.com/en-gb/NUC-N97/D5"],["a6","GEEKOM A6","board",105.75,102.9,null,"PCBA dimensions. The listed 1.6 mm is not populated height.","https://www.geekompc.com/geekom-a6-mini-pc/"],["a8","GEEKOM A8","board",105.75,102.9,null,"PCBA row for A8. Same footprint as A6. Mounts and cooler still unknown.","https://help.geekompc.com/hc/en-us/articles/18178531381391-GEEKOM-A8-Mini-PC-Specifications-and-SKU-Comparison"],["air12","GEEKOM Air12 2026","board",109.1,107.63,null,"2026 Edition. PCBA row. See separate case record.","https://help.geekompc.com/hc/en-us/articles/18181455107215-GEEKOM-Air12-2026-Edition-Mini-PC-Specifications-and-SKU-Comparison"],["bru5","GIGABYTE BRIX GB-BRU5-225H","board",105.0,114.49,null,"Motherboard size. See separate slim chassis record.","https://www.gigabyte.com/us/Mini-PcBarebone/GB-BRU5-225H/sp"],["bkhd","BKHD-1264NP-12-4L","board",120.0,120.0,null,"Four-port network board. Nominal 120 mm square. Verify enclosure heatsink contact.","https://bkminipc.com/download/bkhd-1264np-12-4l-data-sheet/?tmstv=1775214519"],["a9","GEEKOM A9 Max","board",127.6,127.2,null,"PCBA row. First metric chassis entry is recorded separately.","https://help.geekompc.com/hc/en-us/articles/18179602072207-GEEKOM-A9-Max-Mini-PC-Specifications-and-Comparison"],["gt13","GEEKOM GT13 Max AI","board",127.6,126.1,null,"PCBA row. Check front and rear connector runs.","https://help.geekompc.com/hc/en-us/articles/18225483660175-GEEKOM-GT13-Max-AI-Mini-PC-Product-Specifications"],["sigma","LattePanda Sigma","board",146.0,102.0,null,"3.5-inch SBC. Check its cooler and cables.","https://www.dfrobot.com/product-2720.html"],["sigma2","LattePanda Sigma 2","board",146.0,102.0,null,"3.5-inch SBC. Board size alone does not establish interchangeability.","https://www.dfrobot.com/product-3164.html"],["sbc","ASRock Industrial SBC-261J","assembly",147.0,102.0,26.0,"Listed 3.5-inch SBC dimensions. A 147 × 102.2 mm heatsink is also listed. Verify assembled height.","https://www.asrockind.com/en-gb/SBC-261J"],["stx","ASRock X600M-STX R2.0","board",140.0,147.0,null,"AM5 Mini-STX. Add processor, cooler and modules.","https://www.asrock.com/mb/AMD/X600M-STX%20R2.0/index.asp"],["bnip","GIGABYTE BRIX GB-BNIP-N100","board",154.0,110.0,null,"Rev 1.0. Motherboard size. Compare with the N100 Radxa X4.","https://www.gigabyte.com/us/Mini-PcBarebone/GB-BNIP-N100-rev-10/sp"],["nas","FriendlyELEC CM3588 NAS Kit","carrier",160.0,116.0,null,"NAS carrier only. Add module, storage and cooling. CAD files linked by vendor.","https://wiki.friendlyelec.com/wiki/index.php/CM3588_NAS_Kit"],["n100","ASRock N100DC-ITX","board",170.0,170.0,null,"Mini-ITX. Separate DC jack and heatsink clearance checks.","https://www.asrock.com/mb/Intel/N100DC-ITX/"],["thin","ASUS Pro H810T-CSM","board",170.0,170.0,null,"Thin Mini-ITX. The plan does not predict installed height.","https://www.asus.com/us/motherboards-components/motherboards/business/pro-h810t-csm/techspec/"],["bd895","MINISFORUM BD895i SE","board",170.0,170.0,null,"Mini-ITX. CPU cooler alone is listed as 37 mm excluding fan. Fails H1 reference gap.","https://store.minisforum.com/products/minisforum-bd895i-se-motherboard"],["titan","Milk-V Titan","board",170.0,170.0,null,"RISC-V Mini-ITX. Verify processor thermal assembly.","https://milkv.io/docs/titan/overview"],["g5s","GMKtec NucBox G5S","case",72.0,72.0,44.5,"N5095. Chassis dimensions only.","https://www.gmktec.com/products/gmktec-g5s-mini-pc-intel-celeron-n5095"],["g3s","GMKtec NucBox G3S","case",114.0,106.0,44.0,"N95. Chassis dimensions only.","https://www.gmktec.com/products/intel-alder-lake-n95-nucbox-g3s-mini-pc"],["mele","MeLE Quieter 4C","case",131.0,81.0,18.3,"N150 16/512. Fanless. Preserve thermal surfaces. Try an open cradle.","https://store.mele.cn/products/mele-quieter-4c-fanless-mini-computer?variant=45240992301234"],["airbox","GEEKOM Air12 2026","case",117.0,112.0,34.2,"2026 Edition. Compare with published PCBA.","https://help.geekompc.com/hc/en-us/articles/18181455107215-GEEKOM-Air12-2026-Edition-Mini-PC-Specifications-and-SKU-Comparison"],["a9box","GEEKOM A9 Max","case",135.0,132.0,46.9,"First metric chassis entry. Compare with published PCBA.","https://help.geekompc.com/hc/en-us/articles/18179602072207-GEEKOM-A9-Max-Mini-PC-Specifications-and-Comparison"],["bru5box","GIGABYTE BRIX GB-BRU5-225H","case",112.6,119.4,34.4,"Slim. Vendor W × H × D has been reordered.","https://www.gigabyte.com/us/Mini-PcBarebone/GB-BRU5-225H/sp"],["bnipbox","GIGABYTE BRIX GB-BNIP-N100","case",163.5,116.8,28.5,"Rev 1.0. Case only. Compare with 154 × 110 mm motherboard.","https://www.gigabyte.com/us/Mini-PcBarebone/GB-BNIP-N100-rev-10/sp"],["nuc14box","ASUS NUC 14 Pro slim","case",117.0,112.0,37.0,"Slim with feet, TPS table 1. Different from the loaded board.","https://dlcdnets.asus.com/pub/ASUS/NUC/TPS/NUC14_Pro_ProPlus_TPS_1.4_20250113.pdf?model=NUC14RVBU5#page=15"],["eqi","Beelink EQi12 1235U","case",126.0,126.0,44.2,"Complete mini PC. Keep power supply and cooling separate in any survey.","https://www.bee-link.com/blogs/all/beelink-eqi12-major-upgrade"],["lark","CHUWI LarkBox X 100U","case",127.0,127.0,49.0,"100U variant only.","https://www.chuwi.com/product/items/chuwi-larkbox-x-100u/specs.html"],["x1","MINISFORUM AI X1","case",128.0,126.0,52.0,"Complete machine. No PCB estimate.","https://store.minisforum.com/products/minisforum-ai-x1-mini-pc"],["um790","MINISFORUM UM790 Pro","case",130.0,126.0,52.3,"Complete machine. No PCB estimate.","https://store.minisforum.com/products/minisforum-um790-pro-mini-pc"],["cwwk1","CWWK Elite F1 High-Y","case",145.6,125.6,53.6,"Vendor model F1. Same motherboard platform as their F2. Distinct cooling case.","https://cwwk.com/products/cwwk-firewall-mini-pc-core-i3-n305-n100-4-x-2-5-gbe-i226v-lan-fanless-router-computer-ddr5-8-gb-ram-256-gb-nvme-ssd-micro-firewall-appliance-support-windows-opnsense-tf-card-slot"],["cwwk2","CWWK Elite F2","case",155.0,135.0,65.0,"Larger enclosure for the same Elite platform.","https://cwwk.com/products/cwwk-firewall-mini-pc-core-i3-n305-n100-4-x-2-5-gbe-i226v-lan-fanless-router-computer-ddr5-8-gb-ram-256-gb-nvme-ssd-micro-firewall-appliance-support-windows-opnsense-tf-card-slot"],["wyse","Dell Wyse 5070 slim","case",184.0,184.0,35.6,"Survey reference only. Narrow dimension shown as Z for comparison. Dell specifies vertical orientation. Board unknown.","https://www.delltechnologies.com/asset/en-us/products/thin-clients/technical-support/Wyse_5070_executive_summary_and_data_sheet.pdf#page=5"]]</script>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const donors = JSON.parse(byId('donors').textContent).map(([id,model,kind,x,y,z,note,url]) =>
+  ({id,model,kind,x,y,z,note,url}));
+const kinds = {board:'Board',carrier:'Carrier',assembly:'Assembly',case:'Whole case'};
+const gauges = [[60,90],[120,120],[135,135],[180,180],[182,184],[185,185]];
+const examples = [
+  ['A6 + Pi',['a6','pi5*']], ['TWIN',['pi5*','x4*']], ['Three SBCs',['pi5*','x4*','x5*']],
+  ['Air12 + Pi',['air12','pi5*']], ['A9 Max + Pi',['a9','pi5*']],
+  ['NUC 14',['nuc14']], ['Two NUCs',['nuc14','nuc14']], ['MeLE pair',['mele*','mele*']],
+  ['NAS',['nas']], ['Mini-ITX',['n100']], ['Wyse case',['wyse']]
+];
+const ids = ['A','B','C'];
+const colors = ['#126a5d','#3b5473','#864529'];
+const rotated = [false,false,false];
+const fmt = n => String(Number(n.toFixed(2)));
+const size = (w,d) => fmt(w)+' × '+fmt(d);
+const num = id => {
+  const el=byId(id);
+  return Math.min(+el.max, Math.max(+el.min, Number(el.value)||0));
+};
+function el(tag,parent,label,cls) {
+  const node=document.createElement(tag);
+  if(label !== undefined) node.textContent=label;
+  if(cls) node.className=cls;
+  parent.appendChild(node);
+  return node;
+}
+const choices = ids.map((letter,i)=>{
+  const slot=el('div',byId('slots'),undefined,'slot');
+  el('span',slot,letter,'badge '+letter.toLowerCase());
+  const choice=el('select',slot);
+  choice.setAttribute('aria-label','Item '+letter);
+  if(i>0) el('option',choice,'Empty').value='';
+  for(const [key,title] of Object.entries(kinds)) {
+    const group=el('optgroup',choice);
+    group.label=title;
+    for(const r of donors.filter(r=>r.kind===key)) el('option',group,r.model).value=r.id;
+  }
+  const turn=el('button',slot,'Rotate');
+  turn.setAttribute('aria-label','Rotate '+letter+' by 90 degrees');
+  const hint=el('small',slot);
+  choice.onchange=()=>{rotated[i]=false; render();};
+  turn.onclick=()=>{rotated[i]=!rotated[i]; render();};
+  return {choice,turn,hint};
+});
+function pick(keys) {
+  choices.forEach(({choice},i)=>{
+    const key=keys[i]||'';
+    choice.value=key.replace('*','');
+    rotated[i]=key.endsWith('*');
+  });
+  render();
+}
+const pickers=examples.map(([name,keys])=>{
+  const b=el('button',byId('examples'),name);
+  b.onclick=()=>pick(keys);
+  return b;
+});
+const plates=gauges.map(([w,d])=>{
+  const b=el('button',byId('gauges'),w+'×'+d);
+  b.onclick=()=>{byId('width').value=w; byId('depth').value=d; render();};
+  return b;
+});
+for(const id of ['width','depth','limit','margin','gap']) {
+  const field=byId(id);
+  field.oninput=render;
+  field.onchange=()=>{field.value=num(id);render();};
+}
+function dimensions(items,m,g) {
+  return [2*m+items.reduce((a,b)=>a+b.w,0)+(items.length-1)*g,
+          2*m+Math.max(...items.map(a=>a.d))];
+}
+function draw(items,W,D,m,g,rw,rd,over) {
+  const svg=byId('plan');
+  const s=Math.min(342/Math.max(W,rw),278/Math.max(D,rd));
+  const ox=(400-Math.max(W,rw)*s)/2, oy=35, border=over?'#ff9279':'#aaebd0';
+  let paths='';
+  function rect(x,y,w,d,attr) {
+    paths+='<rect x="'+(ox+x*s)+'" y="'+(oy+y*s)+'" width="'+w*s+'" height="'+d*s+'" '+attr+'/>';
+  }
+  function label(x,y,text,fs=12,fill='#f7f7ee') {
+    paths+='<text x="'+x+'" y="'+y+'" fill="'+fill+'" text-anchor="middle" font-size="'+fs+'" font-family="monospace" font-weight="bold">'+text+'</text>';
+  }
+  paths+='<defs><pattern id="grid" patternUnits="userSpaceOnUse" x="'+ox+'" y="'+oy+'" width="'+10*s+'" height="'+10*s+'"><path d="M 0 '+10*s+' V 0 H '+10*s+'" stroke="#536060" stroke-width="0.85" fill="none"/></pattern></defs>';
+  rect(0,0,W,D,'fill="#30393a"');
+  rect(0,0,W,D,'fill="url(#grid)" stroke="#eeeae0" stroke-width="1.3"');
+  label(200,20,'REAR   /   '+size(W,D)+' mm');
+  label(200,340,'FRONT   ↓   PULL',12,'#d4dbd4');
+  let x=m;
+  for(const it of items) {
+    const cx=ox+(x+it.w/2)*s, cy=oy+(m+it.d/2)*s;
+    rect(x,m,it.w,it.d,'fill="'+colors[it.i]+'" stroke="#f5f4e9" stroke-width="1"');
+    label(cx,cy+1,it.letter,Math.min(24,it.w*s/3));
+    const text=size(it.w,it.d);
+    const fs=Math.min(12,(it.w*s-6)/(text.length*.64));
+    if(fs>=8 && it.d*s>44) label(cx,cy+18,text,fs);
+    x+=it.w+g;
+  }
+  rect(0,0,rw,rd,'stroke="'+border+'" stroke-width="2" stroke-dasharray="5 4" fill="none"');
+  if(rw>W) rect(W,0,rw-W,rd,'fill="#ff734f" fill-opacity=".4"');
+  if(rd>D) rect(0,D,Math.min(W,rw),rd-D,'fill="#ff734f" fill-opacity=".4"');
+  svg.innerHTML=paths;
+}
+function render() {
+  const [W,D,Z,m,g]=['width','depth','limit','margin','gap'].map(num);
+  const items=[], keys=[];
+  choices.forEach(({choice,turn,hint},i)=>{
+    const r=donors.find(r=>r.id===choice.value);
+    turn.disabled=!r;
+    turn.setAttribute('aria-pressed',String(rotated[i]));
+    hint.hidden=!r;
+    if(!r) return;
+    const [w,d]=rotated[i]?[r.y,r.x]:[r.x,r.y];
+    items.push({...r,w,d,i,letter:ids[i]});
+    keys[i]=r.id+(rotated[i]?'*':'');
+    hint.textContent=kinds[r.kind]+' · '+size(w,d)+' mm';
+  });
+  pickers.forEach((b,i)=>b.setAttribute('aria-pressed',String(keys.join()===examples[i][1].join())));
+  plates.forEach((b,i)=>b.setAttribute('aria-pressed',String(W===gauges[i][0] && D===gauges[i][1])));
+  const [rw,rd]=dimensions(items,m,g);
+  const over=rw>W+1e-7 || rd>D+1e-7;
+  byId('bound').textContent=size(rw,rd)+' mm';
+  byId('status').textContent=over?'EXCEEDS PLAN':'WITHIN PLAN';
+  byId('status').className=over?'bad':'';
+  byId('deltas').replaceChildren();
+  for(const [name,delta] of [['Width',W-rw],['Depth',D-rd]]) {
+    const short=delta < -1e-7;
+    el('span',byId('deltas'),name+' · '+fmt(Math.abs(delta))+' mm '+(short?'over':'left'),short?'over':'');
+  }
+  draw(items,W,D,m,g,rw,rd,over);
+  const boards=donors.filter(r=>r.kind!=='case');
+  const count=boards.filter(r=>(r.x+2*m<=W+1e-7 && r.y+2*m<=D+1e-7)||(r.y+2*m<=W+1e-7 && r.x+2*m<=D+1e-7)).length;
+  byId('coverage').textContent='One at a time, '+count+' of '+boards.length+' board, assembly and carrier records clear this plan in at least one orientation. Cases and height are excluded from this count.';
+  byId('height').replaceChildren();
+  el('strong',byId('height'),'Height check · '+fmt(Z)+' mm limit');
+  byId('sources').replaceChildren();
+  for(const it of items) {
+    const warn=it.z!==null && it.z>Z;
+    const msg=it.z===null?'unknown height':fmt(it.z)+' mm · '+fmt(Math.abs(it.z-Z))+' mm '+(warn?'over':'left before allowances');
+    el('div',byId('height'),it.letter+' / '+msg,warn?'over':'');
+    const card=el('div',byId('sources'),undefined,'source');
+    el('span',card,it.letter,'badge '+it.letter.toLowerCase());
+    const link=el('a',card,' '+it.model+' ↗');
+    link.href=it.url; link.rel='noopener noreferrer'; link.target='_blank';
+    el('span',card,kinds[it.kind]+' · '+size(it.x,it.y)+' × '+(it.z??'?')+' mm','num');
+    el('p',card,it.note,'lite');
+  }
+}
+pick(examples[0][1]);
+</script>
+</body>
+</html>

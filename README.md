@@ -60,7 +60,7 @@ The long-term goal is a shared mechanical interface. A completely different visu
 
 The first target is **F1 at D1**, one unit wide and high, on a nominal **40 mm vertical pitch**. The first donor candidate is the standard Dell Wyse 5070. First Contact starts with small, inert samples to test fit, capture and release. External dimensions, donor fit, cooling and loads remain unqualified. No hot swap or transport of unqualified stacks. License selection is pending.
 
-- **Have a device in mind?** Start with the [donor worksheet](docs/design/DONOR.md). A careful record of a single board revision is a useful contribution.
+- **Have a device in mind?** [Compare board sizes and try a TWIN layout](research/caddy-sizes/README.md), then record the dimensions of your particular board on the [donor worksheet](docs/design/DONOR.md).
 - **Interested in the mechanics?** Compare the [front-service proposal](docs/adr/proposed-f1-front-service.md) with the [original engineering evidence](docs/engineering/START_HERE.md#reference-material).
 - **Ready to experiment?** Read the [backlog](docs/engineering/BACKLOG.md), [first assignment](docs/engineering/CODEX_FIRST_TASK.md) and [validation protocol](docs/engineering/VALIDATION.md). Engineering agents should also read [AGENTS.md](AGENTS.md).
 
