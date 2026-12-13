@@ -17,7 +17,7 @@ from OCP.StlAPI import StlAPI_Writer
 from OCP.TopAbs import TopAbs_SOLID
 from OCP.TopExp import TopExp_Explorer
 
-from model import move
+from model import box, move, prism
 from viewer import _mesh
 
 
@@ -88,12 +88,13 @@ def mesh_check(path, expected_bounds, expected_volume):
     return {"triangles": len(a), "mesh_mm3": round(vol,6)}
 
 
-def exchange(shapes, folder: Path, *, depth=220):
+def exchange(shapes, folder: Path, *, depth=220, ribbon_start=0):
     report = {}
     for name, shape in shapes.items():
         original = valid(shape)
         bounds = size(shape)
-        ensure(abs(bounds[4]-depth) < 1e-5 and abs(bounds[1]-(2 if name == "floor" else 0)) < 1e-5,
+        front = {"floor":2, "left":ribbon_start, "right":ribbon_start}.get(name,0)
+        ensure(abs(bounds[4]-depth) < 1e-5 and abs(bounds[1]-front) < 1e-5,
                f"{name} escapes the intended front or rear plane")
         restored = step([shape],folder/f"{name}.step")
         imported = valid(restored)
@@ -152,4 +153,35 @@ def motion(p, shapes):
         probe(f"lug shift X{dx:+} Y{dy:+}",move(shapes["upper"],x=dx,y=dy),shapes["lower"],True)
     for dz in (-1,1):
         probe(f"floor Z{dz:+}",move(shapes["floor"],z=dz),shapes["upper"],True)
+    if p.front == "delta":
+        check_front(p,shapes,probe)
     return results
+
+
+def check_front(p, shapes, probe):
+    """Check both walls. The trial gauge represents only the back of an endcap."""
+    h = p.pitch
+    def edge(z):
+        return p.setback*z/h
+
+    for name,sign in (("left",-1),("right",1)):
+        x = sign*(p.width-p.wall)/2
+        # Probe the middle of the material, clear of both sliding channels.
+        for z in (1,h/2,h-1):
+            for dy in (-.4,.4):
+                sample = box(x-.1,edge(z)+dy-.1,z-.1,.2,.2,.2)
+                probe(f"{name} Z{z:g} wall at Y{dy:+g} from rake",
+                      sample,shapes["lower"],dy>0)
+        for travel in (.6,1.0):
+            key = move(shapes[name],y=-travel)
+            for bay in ("lower","upper"):
+                probe(f"{name} forward {travel:g} / {bay}",key,shapes[bay],travel>.8)
+        contour = [(edge(z)-gap,z) for z,gap in
+                   ((.5,.6),(h-.5,.6),(h-.5,8),(.5,8))]
+        gauge = prism(contour,x-p.wall/2,p.wall,yz=True)
+        valid(gauge)
+        for travel in (0,2,26):
+            for part in ("lower",name):
+                probe(f"{name} fascia gauge Y{-travel:g} / {part}",
+                      move(gauge,y=-travel),shapes[part])
+        probe(f"{name} gauge overtravel +0.8",move(gauge,y=.8),shapes["lower"],True)

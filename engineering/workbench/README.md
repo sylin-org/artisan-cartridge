@@ -1,6 +1,6 @@
 # ACS workbench 01
 
-**Start by pulling out the red floor.** [Download the interactive review](https://github.com/sylin-org/artisan-cartridge/raw/refs/heads/main/engineering/workbench/sample/ACS-review.html) and open it in a browser. If you have the repository, double-click [ACS.cmd](../../ACS.cmd). The review works offline. You can leave Python and Blender closed.
+**Square-ended control.** [Download the original interactive review](https://github.com/sylin-org/artisan-cartridge/raw/refs/heads/main/engineering/workbench/sample/ACS-review.html) and open it in a browser. Double-clicking [ACS.cmd](../../ACS.cmd) in the current checkout opens the [sloping front study](../delta-front/README.md) in side view. Both reviews work offline. You can leave Python and Blender closed.
 
 [![Real CAD geometry rendered in Blender. Two graphite shells joined by side ribbons, with a red floor pulled forward from the upper bay.](sample/ACS-review.png)](sample/ACS-review.html)
 
@@ -45,7 +45,8 @@ The launcher detects Blender under Program Files or on PATH. Set `ACS_BLENDER` t
 | `.\ACS.cmd build --open` | Build and open the 50 mm review. |
 | `.\ACS.cmd build --pitch 40` | Build the 40 mm comparison alone. |
 | `.\ACS.cmd build --compare --cad-only` | Generate both heights, tests and the shared viewer without running Blender. |
-| `.\ACS.cmd verify` | Check the default 50 mm sample ZIP against its internal manifest. Pass a ZIP path to check another package. |
+| `.\ACS.cmd build --compare --front square` | Rebuild the original straight-ended control using the current checkout. The original sample kits already have this shape. |
+| `.\ACS.cmd verify` | Check the 50 mm sloping front kit against its internal manifest in the current checkout. Pass a ZIP path to check another package. |
 
 Each build gets a new timestamped directory under `.work/runs`. The launcher prints its location. Review `checks.json` for the design inputs, software versions and per-pose results. Preserve failed runs. The static example stays in place until a new one is deliberately published. Timestamps, mesh order and rendering can vary across systems. Compare dimensions, topology and the test results when rebuilding. SHA-256 identifies the exact artifacts of a single run.
 

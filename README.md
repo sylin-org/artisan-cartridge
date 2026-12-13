@@ -10,7 +10,7 @@ Artisan Cartridge System (ACS) is a family of printable, repairable enclosures f
 
 [Explore the designs](docs/design/family/README.md) · [Browse the original six studies](docs/design/genesis/README.md) · [Start engineering](docs/engineering/START_HERE.md)
 
-**Try the first working CAD study.** [Open the workbench guide](engineering/workbench/README.md) or double-click `ACS.cmd` in a checkout. Turn the shell, pull out the floor, slide back the joining ribbons and compare 40 mm with 50 mm. Both versions use the current open-bottom design. No CAD experience or software installation is needed for the browser review.
+**Try the working CAD study.** [Review the sloping front](engineering/delta-front/README.md) or double-click `ACS.cmd` in a checkout. The red diagonal shows where each wall meets the removable fascia. Turn the shell, pull out the floor, slide back the joining ribbons and compare 40 mm with 50 mm. The offline review runs in a browser.
 
 ## Give the switch a good home
 

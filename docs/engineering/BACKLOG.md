@@ -17,6 +17,8 @@ Status: planning, not validated hardware. User has narrowed the first fabricatio
 
 ## Current workbench
 
+The [sloping front study](../../engineering/delta-front/README.md) adds a forward stop for each ribbon and tests clearance with simple fascia end gauges at both heights. ACS-030 still needs rear retention and release. For ACS-040, try a full-width removable front with both end caps and check finger access to the seated floor in a stack.
+
 The [first development build](../../engineering/workbench/README.md) exercises ACS-020 and ACS-030 on the [monobloc and sliding-floor proposal](../adr/proposed-monobloc.md). Two pitches, a single-piece shell, a pair of removable ribbons and a sliding floor now have reproducible CAD and a visual review. Positive axial catches, the foundation, two-sided stiffness under load, the fascia and the complete donor service sequence remain open. The kit of separate panels remains a design choice for comparison.
 
 Next, test whether a bottomless shell can accept its floor with a neighboring cartridge missing, then with one above and below. Include an off-center pull and the release motion. Measure the change in runner spacing at both ends. Record the free span, unsupported travel and cable path needed by the proposed folding console.

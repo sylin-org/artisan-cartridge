@@ -12,6 +12,7 @@ from OCP.gp import gp_Pnt, gp_Trsf, gp_Vec
 @dataclass(frozen=True)
 class Design:
     pitch: float = 50
+    front: str = "delta"
     width: float = 220
     depth: float = 220
     wall: float = 12
@@ -29,7 +30,22 @@ class Design:
         # The square includes the two integral sliding tongues.
         return self.width - 2*self.wall + 6
 
+    @property
+    def wall_edge(self):
+        """The full-depth foot meets the receding roof in one straight rake."""
+        return [(0,0), (self.setback if self.front == "delta" else 0,self.pitch)]
+
+    @property
+    def track_start(self):
+        return self.setback+1.2 if self.front == "delta" else -1
+
+    @property
+    def ribbon_start(self):
+        return self.setback+2 if self.front == "delta" else 0
+
     def validate(self):
+        if self.front not in {"delta","square"}:
+            raise ValueError("Unknown side profile")
         if not (36 <= self.pitch <= 60 and 210 <= self.width <= 235 and
                 12 <= self.depth-self.deck <= self.setback and self.wall >= 11 and
                 self.pocket_depth > self.lug > 0 and 0 < self.floor_play < .8):
@@ -54,9 +70,11 @@ def combine(a, b, cut=False):
     return op.Shape()
 
 
-def prism(points, origin, length, *, xy=False):
-    """Trace in XZ (or XY). Four-number destinations specify an arc via a midpoint."""
+def prism(points, origin, length, *, xy=False, yz=False):
+    """Trace in XZ, XY or YZ. Four-number destinations specify an arc via a midpoint."""
     def point(x, v):
+        if yz:
+            return gp_Pnt(origin, x, v)
         return gp_Pnt(x, v, origin) if xy else gp_Pnt(x, origin, v)
 
     wire = BRepBuilderAPI_MakeWire()
@@ -71,6 +89,8 @@ def prism(points, origin, length, *, xy=False):
         wire.Add(edge.Edge())
         last = end
     direction = gp_Vec(0, 0, length) if xy else gp_Vec(0, length, 0)
+    if yz:
+        direction = gp_Vec(length, 0, 0)
     return BRepPrimAPI_MakePrism(BRepBuilderAPI_MakeFace(wire.Wire()).Face(), direction).Shape()
 
 
@@ -85,13 +105,19 @@ def shell(p):
         (b, 0), (b, t-q), (b-q+q*k, t-q+q*k, b-q, t),
         (-b+q, t), (-b+q-q*k, t-q+q*k, -b, t-q), (-b, 0)
     ], 0, d)
-    shape = combine(shape, box(-b-0.2, -1, t-q-1, 2*b+.4, p.setback+1, p.roof+q+2), True)
+    opening = b if p.front == "delta" else b + .2
+    shape = combine(shape, box(-opening, -1, t-q-1, 2*opening, p.setback+1, p.roof+q+2), True)
+    if p.front == "delta":
+        # One transverse cut keeps the two ends coplanar, including at the feet.
+        tool = [(-1,-1), (0,-1), *p.wall_edge,
+                (p.setback,h+1), (-1,h+1)]
+        shape = combine(shape, prism(tool,-a-1,p.width+2,yz=True), True)
     for side in (-1, 1):
         # Exterior sockets stay a fixed distance from the stack seam.
         for z in (p.track_inset, h-p.track_inset):
             slot = [(side*(a+x), z+v) for x, v in
                     [(1,-1.35),(-1,-1.35),(-3.3,-2.55),(-3.3,2.55),(-1,1.35),(1,1.35)]]
-            shape = combine(shape, prism(slot, -1, d+2), True)
+            shape = combine(shape, prism(slot, p.track_start, d+1-p.track_start), True)
         c = p.floor_play
         slot = box(b-1 if side > 0 else -b-3-c, -1, 1.9-c, 4+c, d+2, p.tray_thickness+2*c)
         shape = combine(shape, slot, True)
@@ -114,7 +140,7 @@ def shell(p):
 
 def ribbon(p, sign):
     a, h = p.width/2, p.pitch
-    def profile(points, start=0, end=None):
+    def profile(points, start=p.ribbon_start, end=None):
         return prism([(sign*(a+x),h+z) for x,z in points], start, (end or p.depth)-start)
     strip = profile([(.25,-9.6),(2.1,-9.6),(2.8,-8.9),(2.8,8.9),(2.1,9.6),(.25,9.6)])
     for z in (-p.track_inset,p.track_inset):

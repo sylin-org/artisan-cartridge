@@ -2,7 +2,9 @@
 setlocal
 pushd "%~dp0" || exit /b 1
 if "%~1"=="" (
-    if exist "engineering\workbench\sample\ACS-review.html" (
+    if exist "engineering\delta-front\ACS-review.html" (
+        start "" "engineering\delta-front\ACS-review.html"
+    ) else if exist "engineering\workbench\sample\ACS-review.html" (
         start "" "engineering\workbench\sample\ACS-review.html"
     ) else if exist "..\ACS-review.html" (
         start "" "..\ACS-review.html"

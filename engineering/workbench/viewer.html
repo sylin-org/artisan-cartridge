@@ -114,6 +114,13 @@ const scenes=[
    ['lower','upper','left','right','floor']]
 ];
 const colors={lower:'#3e494f',upper:'#536068',left:'#fa8239',right:'#fa8239',floor:'#e33c24'};
+const delta=models[0].roof>models[0].foot;
+if(delta){
+  document.querySelector('.lead').textContent='Check the side profile, drag to turn the shell, then try the stack and sliding floor.';
+  scenes[0][1]='The roof steps back';
+  scenes[0][2]='The bottom edge keeps its full depth. The upper edge of each wall ends '+(models[0].roof-models[0].foot)+' mm farther back, flush with the roof.';
+  scenes[0][3]='The red line marks the seam for the removable fascia. Choose 3D to see both walls.';
+}
 let index=2,variant=0,yaw,pitch,zoom=1,queued=false,preset='angled';
 if(models.length>1){
   const label=document.createElement('small');
@@ -144,7 +151,7 @@ function select(i){
     const li=document.createElement('li'),swatch=document.createElement('i');
     swatch.style.background=colors[part];li.append(swatch,label);by('legend').append(li);
   }
-  view('angled');
+  view(delta && i===0?'side':'angled');
 }
 function view(name){
   preset=name;zoom=1;
@@ -254,8 +261,30 @@ function render(){
     }
   }
   ctx.putImageData(pixels,0,0);
+  // Measure the actual shell vertices. Hold the same camera for both pitches.
+  if(delta && index===0 && preset==='side' && zoom===1){
+    const m=models[variant], unit=Math.min(ratio,w/420);
+    const X=y=>(y-(xmin+xmax)/2)*scale+w/2;
+    const Y=z=>(-z-(ymin+ymax)/2)*scale+h/2;
+    const line=(x1,y1,x2,y2)=>{
+      ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+    };
+    ctx.save();
+    ctx.lineWidth=2.7*unit;ctx.strokeStyle='#ee4326';
+    line(X(m.foot),Y(0),X(m.roof),Y(m.pitch));
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.font='bold '+14*unit+'px Consolas,monospace';
+    ctx.fillStyle=ctx.strokeStyle='#273338';ctx.lineWidth=1.2*unit;
+    for(const [start,z,sign] of [[m.roof,m.pitch,-1],[m.foot,0,1]]){
+      const a=X(start),b=X(m.depth),y=Y(z)+sign*27*unit;
+      line(a,y,b,y);
+      for(const u of [a,b]) line(u,Y(z)+sign*6*unit,u,y+sign*5*unit);
+      ctx.fillText((m.depth-start)+' mm',(a+b)/2,y+17*unit*sign);
+    }
+    ctx.restore();
+  }
 }
-select(2);
+select(delta?0:2);
 </script>
 </body>
 </html>

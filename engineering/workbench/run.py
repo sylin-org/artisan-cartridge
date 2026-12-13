@@ -65,19 +65,20 @@ def dump(file, result):
                     encoding="utf-8", newline="\n")
 
 
-def model_run(pitch, folder, environment):
+def model_run(pitch, folder, environment, front="delta"):
     from model import Design, build
     from verify import exchange, motion, ensure
     import viewer
-    config = Design(pitch=pitch)
+    config = Design(pitch=pitch,front=front)
     shapes = build(config)
-    outputs = exchange(shapes,folder,depth=config.depth)
+    outputs = exchange(shapes,folder,depth=config.depth,ribbon_start=config.ribbon_start)
     probes = motion(config,shapes)
     results = dict(design=asdict(config), environment=environment, exchange=outputs,
                    scope="Rigid solids and sampled motion only. No fitted electronics, latch or load tests.",
                    count=len(probes), passed=sum(int(p["passed"]) for p in probes), probes=probes)
     dump(folder/"checks.json",results)
-    ensure(results["count"]==results["passed"]==119,"Failed sampled poses. See checks.json.")
+    expected = 153 if config.front=="delta" else 119
+    ensure(results["count"]==results["passed"]==expected,"Failed sampled poses. See checks.json.")
     viewer.build(folder, folder/"ACS-review.html")
     return results
 
@@ -142,11 +143,13 @@ def main():
     cmd = parser.add_subparsers(dest="action",required=True)
     cmd.add_parser("doctor",help="Check installed packages, solid volume and Blender")
     verify = cmd.add_parser("verify",help="Validate the recorded package against its manifest")
-    verify.add_argument("archive",nargs="?",type=Path,default=HERE/"sample"/"ACS-kit.zip")
+    verify.add_argument("archive",nargs="?",type=Path,default=HERE.parent/"delta-front"/"ACS-kit.zip")
     run = cmd.add_parser("build",help="Build a fresh review package")
     pitch = run.add_mutually_exclusive_group()
     pitch.add_argument("--pitch",choices=[40,50],type=int,default=50)
     pitch.add_argument("--compare", action="store_true",help="Compare both pitches in one review")
+    run.add_argument("--front",choices=["delta","square"],default="delta",
+                     help="Receding side tops (default) or original vertical ends")
     run.add_argument("--cad-only",action="store_true",help="Skip Blender, keep the offline viewer")
     run.add_argument("--open",action="store_true",help="Show the new interactive review in your browser")
     args = parser.parse_args()
@@ -162,7 +165,7 @@ def main():
         folder = base/str(pitch_mm)
         folder.mkdir(parents=True)
         print("ACS build",folder,flush=True)
-        report = model_run(pitch_mm,folder,env)
+        report = model_run(pitch_mm,folder,env,args.front)
         if not args.cad_only:
             studio_run(folder)
         pack(folder)

@@ -28,7 +28,10 @@ def _assembly(ref: Path) -> dict:
     meshes = {part: _mesh(ref / f"{part}.stl") for part in PARTS}
     # Lower roof top defines the pitch. Locating lugs project below z = 0.
     xs, ys, zs = zip(*meshes["lower"]["vertices"])
-    return dict(meshes=meshes, width=max(xs)-min(xs), depth=max(ys)-min(ys), pitch=max(zs))
+    def leading(z):
+        return round(min(y for y,h in zip(ys,zs) if abs(z-h)<1e-5), 5)
+    return dict(meshes=meshes, width=max(xs)-min(xs), depth=max(ys)-min(ys),
+                pitch=max(zs), foot=leading(0), roof=leading(max(zs)))
 
 
 def build(ref: Path, output: Path, alternate: Path | None = None) -> None:

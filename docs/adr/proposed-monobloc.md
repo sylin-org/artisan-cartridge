@@ -4,6 +4,10 @@
 
 The [workbench](../../engineering/workbench/README.md) starts with the inverted U and carries a sliding caddy in place of a permanent bottom. Two structural walls and a shortened roof form one piece. Compare that MONO shell with a MODULAR option that lets the builder select the roof and sides separately. Keep the same external ribbon grooves and the same internal caddy guides in both. Only MONO has geometry in this study.
 
+## Where the fascia meets the walls
+
+Viewed from the side, each wall runs farther forward at the foot than at the roof. A single straight edge joins the two. The removable lozenge fascia fills the space in front of that slope. The [side profile study](../../engineering/delta-front/README.md) uses the same setback for the roof and both wall tops. Its 22 mm value is provisional. End the exterior ribbon channels behind this seam and keep the interior floor guides open through it. This lets the fascia and floor leave from the front while the ribbons stay seated.
+
 ## Where the support comes from
 
 The broad flats of the side walls meet across the seam. Two shallow lugs per side enter closed pockets with clearance at the tip. The red-orange side ribbons engage both shells. The roof below may help maintain the spacing between runners after the upper caddy slides out. A ribbon joins adjacent walls on one side. It cannot by itself maintain the distance across the bay.
