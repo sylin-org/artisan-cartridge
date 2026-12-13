@@ -14,6 +14,8 @@ Artisan Cartridge System (ACS) is a family of printable, repairable enclosures f
 
 **Give that floor a job.** [Inspect the TWIN caddy](engineering/twin-01/README.md) with two Raspberry Pi 4B board outlines. Take the electronics away to see the mounting pattern, trace the two power paths from behind, then slide the whole assembly out through the front.
 
+**Where does the grip go?** [Look inside the fascia](engineering/long-floor/README.md). Compare two deck lengths on the same rails, uncover the ribbed grip and see how a deeper display affects the space for a board.
+
 ## Give the switch a good home
 
 That little Ethernet switch under your desk already does its job beautifully. Imagine giving its board a fitted tray, a backplate that lines up with its ports, and eight small windows that carry its own lights to the front. Now it looks like it was born next to your computer.

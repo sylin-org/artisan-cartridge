@@ -18,6 +18,8 @@ The [earlier front-service study][front] placed a concealed release below the ca
 
 At the same plate width, moving the square to the floor costs usable roof depth. Measure the space needed for fingers, captive joints, wiring and the donor before choosing the setback. Keep the 40 mm nominal pitch. No plan dimension is frozen.
 
+The [long floor experiment](../../engineering/long-floor/README.md) lets caddy depth vary independently of runner spacing. Keep the square floor as a control. A longer floor can use the guide up to the sloping front and tuck its ribbed grip into a low pocket in the fascia. Check the installed front against the grip, the tallest forward components and their wiring. For a middle bay, test access over the ribs with the lower fascia still installed.
+
 ## One deliberate pull
 
 Start with an inert, supported assembly. Any future service requires power off and cables disconnected. Release the fascia from the front. Try carrying the instrument rails forward with it, keeping each carrier locked and both end stops in place. Preserve the simpler option of changing just the passive center cassette.

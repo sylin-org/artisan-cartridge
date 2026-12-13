@@ -17,6 +17,8 @@ Status: planning, not validated hardware. User has narrowed the first fabricatio
 
 ## Current workbench
 
+The [long floor study](../../engineering/long-floor/README.md) compares 202 and 216 mm decks on the same guides. For ACS-040, preserve a space under the display for the grip. A deep display clipped the upper corner of the long payload in the 40 mm bay. Check the actual component heights, cable route, lip clearance and grip access before choosing a caddy length.
+
 [TWIN 01](../../engineering/twin-01/README.md) carries one documented board pattern twice on the accepted floor shape. Both pitches passed the sampled extraction checks with the I/O plate aboard. For ACS-060, the Wyse 5070 still needs a [measured profile](../../engineering/twin-01/wyse-5070.md) before cutting holes. For TWIN, check the cable turn with a real disconnected lead, rear socket retention and assembly onto the bosses before designing the front controls.
 
 The [sloping front study](../../engineering/delta-front/README.md) adds a forward stop for each ribbon and tests clearance with simple fascia end gauges at both heights. ACS-030 still needs rear retention and release. For ACS-040, try a full-width removable front with both end caps and check finger access to the seated floor in a stack.

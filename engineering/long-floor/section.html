@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACS F1 · The grip inside the fascia</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#202d31;--muted:#516265;--red:#bb361f;--line:#cad0cc;--mono:Consolas,monospace}
+body{margin:0;color:var(--ink);background:#f3f3ee;font:16px/1.45 system-ui,sans-serif}
+main{max-width:1200px;margin:auto;padding:20px clamp(12px,4vw,48px)}
+header,nav,.row,ul{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+header{border-top:6px solid var(--ink);padding:14px 0;font:bold 13px var(--mono);text-transform:uppercase;letter-spacing:.06em}
+header b{display:inline-block;padding:4px 14px;background:var(--red);color:white;font:bold 16px var(--mono);border-radius:14px 3px;margin-right:8px}
+small{color:var(--muted);font:bold 12px var(--mono);text-transform:uppercase;letter-spacing:.05em}
+h1{font-size:clamp(30px,4.4vw,50px);line-height:1.05;letter-spacing:-.055em;margin:10px 0}
+p,footer{color:var(--muted);font-size:15px;margin:8px 0 16px}
+nav{margin:20px 0 12px}
+button{appearance:none;background:#fffefa;color:var(--ink);border:1px solid #aeb8b8;font:bold 14px var(--mono);padding:10px 14px;border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+button:hover{border-color:var(--red)}
+button:focus-visible{outline:3px solid #357cff;outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+article{display:grid;grid-template-columns:minmax(0,2fr) minmax(306px,1fr);border:1px solid var(--line);background:#fffefa}
+figure{margin:0;display:flex;flex-direction:column;min-width:0;background:#e4e9e7}
+svg{width:100%;display:block;margin:auto;overflow:hidden}
+svg text{font:bold 1.85px var(--mono);letter-spacing:.02px;text-anchor:middle}
+.part{stroke-width:.13;stroke-linejoin:round;fill-rule:evenodd}
+ul{margin:0;background:var(--ink);color:white;list-style:none;padding:14px;gap:8px 16px;font-size:13px}
+li{display:flex;align-items:center;gap:7px}
+i{display:block;width:15px;height:10px;border-radius:4px 1px}
+aside{padding:clamp(16px,2vw,26px);align-self:center}
+.row{margin-bottom:10px}
+.row div{display:flex;gap:6px}
+.row button{min-width:80px}
+dl{margin:20px 0;border-top:1px solid var(--line);font-size:14px}
+dl div{display:flex;gap:6px;justify-content:space-between;border-bottom:1px solid var(--line);padding:9px 0}
+dd{margin:0;font:bold 15px var(--mono);align-self:center}
+#result{background:#edf4f0;padding:12px 14px;border-left:3px solid #206d63}
+#result.fail{background:#fff0e7;border-color:var(--red)}
+#result p{margin:6px 0 0;font-size:14px;color:var(--ink)}
+#verdict{font-size:19px;letter-spacing:-.03em}
+footer{margin-top:14px;font-size:13px}
+@media(max-width:800px){article{grid-template-columns:1fr}header{font-size:11px}nav button{flex:auto;padding:10px 6px;font-size:12px}ul{font-size:12px;padding:12px}aside{padding:14px}.row button{padding:8px 10px}}
+</style>
+</head>
+<body>
+<main>
+<header><span><b>ACS</b> Artisan Cartridge System</span><small>F1 · Front section</small></header>
+<h1>The grip inside the fascia</h1>
+<p>Keep the rear edge fixed. Extend the deck toward the front and see how much room remains for a display.</p>
+<nav data-key="mode" aria-label="Service sequence">
+  <button value="on">01 · Closed</button><button value="off">02 · Grip exposed</button><button value="pull">03 · Pull 12 mm</button>
+</nav>
+<article>
+<figure>
+<svg viewBox="-32 -54 89 63" role="img" aria-labelledby="diagramTitle diagramDesc">
+  <title id="diagramTitle">Front detail of the centre section at X = 0</title>
+  <desc id="diagramDesc">The front is on the left. A removable inclined fascia covers the ribbed grip. The dashed line projects the receding side wall onto this view.</desc>
+  <defs>
+    <pattern id="dots" width="2.5" height="2.5" patternUnits="userSpaceOnUse"><circle r=".09" cx="1.25" cy="1.25" fill="#a5b2af"/></pattern>
+    <clipPath id="boardClip"><path id="limit"/></clipPath>
+  </defs>
+  <rect x="-32" y="-54" width="89" height="63" fill="url(#dots)"/>
+  <g transform="scale(1 -1)">
+    <path id="lower" fill="#abb7b8" stroke="#8a9999" class="part"/>
+    <path id="wall" fill="none" stroke="#778b8b" stroke-dasharray=".8 .65" stroke-width=".18"/>
+    <path id="shell" fill="#344249" stroke="#202b30" class="part"/>
+    <g id="travel">
+      <path id="board" fill="#197e74" stroke="#11665f" class="part"/>
+      <path id="floor" fill="#ed4929" stroke="#962f18" class="part"/>
+      <path id="finger" fill="#c6d4ec" stroke="#395679" class="part"/>
+    </g>
+    <g id="cover">
+      <path id="fascia" fill="#647580" stroke="#344249" class="part"/>
+      <path id="pack" fill="#efb449" stroke="#9e651a" class="part"/>
+      <path id="clash" clip-path="url(#boardClip)" fill="#a50000"/>
+      <circle id="warning" r="3.2" stroke="#b31910" stroke-width=".5" fill="none"/>
+    </g>
+  </g>
+  <g fill="#fff">
+    <text x="39" id="roofName">ROOF</text>
+    <text x="39" y="-20.5">BOARD ENVELOPE</text>
+    <text x="39" y="-2.68">DECK</text>
+  </g>
+  <g fill="#283c41">
+    <text x="-30" y="-49" style="text-anchor:start">← FRONT</text>
+    <path id="dimension" stroke="#283c41" stroke-width=".19" fill="none"/>
+    <text id="width" y="7.1"></text>
+  </g>
+</svg>
+<ul>
+  <li><i style="background:#ed4929"></i>Caddy</li>
+  <li><i style="background:#31a99b"></i>Board envelope</li>
+  <li><i id="sample"></i><span id="sampleText"></span></li>
+</ul>
+</figure>
+<aside>
+<div class="row"><small>Deck</small><div data-key="deck" role="group" aria-label="Deck length"><button value="202">202 mm</button><button value="216">216 mm</button></div></div>
+<div class="row"><small>Pitch</small><div data-key="pitch" role="group" aria-label="Bay pitch"><button value="40">40 mm</button><button value="50">50 mm</button></div></div>
+<div class="row"><small>Display</small><div data-key="depth" role="group" aria-label="Display depth"><button value="6">6 mm</button><button value="10">10 mm</button></div></div>
+<div aria-live="polite">
+<dl>
+  <div><dt>Deck start, seated</dt><dd id="start"></dd></div>
+  <div><dt>Grip nose, seated</dt><dd id="nose"></dd></div>
+  <div><dt>Board envelope length</dt><dd id="length"></dd></div>
+</dl>
+<div id="result"><strong id="verdict"></strong><p id="note"></p></div>
+</div>
+</aside>
+</article>
+<footer>CAD section at X = 0. The dashed line shows the outer wall in projection. Y starts at the front foot and increases toward the rear. The roof starts at Y = 22 mm. The board gauge leaves 3 mm at each end of the deck. Grip access, display fit and printability still need physical tests.</footer>
+</main>
+<script>
+const data=__DATA__;
+const state={mode:'on',pitch:'40',deck:'216',depth:'6'};
+const by=id=>document.getElementById(id);
+const attr=(id,key,value)=>by(id).setAttribute(key,value);
+const label=(id,t)=>by(id).textContent=t;
+const buttons=document.querySelectorAll('[data-key] button');
+function render(){
+  const {mode,pitch,deck,depth}=state;
+  const closed=mode==='on',slide=mode==='pull'?12:0;
+  const paths=data[pitch][deck],start=220-deck,nose=start-16,x=nose-slide;
+  for(const b of buttons){
+    const key=b.parentElement.dataset.key;
+    b.setAttribute('aria-pressed',state[key]===b.value);
+    b.disabled=key==='depth'&&!closed;
+  }
+  for(const id of ['lower','shell','fascia','floor','board','finger'])attr(id,'d',paths[id]);
+  attr('limit','d',paths.board);
+  const pack=depth==='6'?paths.display:paths.deep;
+  for(const id of ['pack','clash'])attr(id,'d',pack);
+  attr('cover','display',closed?'inline':'none');
+  attr('finger','display',closed?'none':'inline');
+  attr('travel','transform','translate('+(-slide)+' 0)');
+  attr('wall','d','M0 0L22 '+pitch);
+  attr('roofName','y',2.65-pitch);
+  attr('dimension','d','M'+x+' 0V4M'+x+' 3H22M22 0V4');
+  attr('width','x',(x+22)/2);
+  label('width',(22-x)+' mm to roof');
+  label('start','Y '+start+' mm');
+  label('nose','Y '+String(nose).replace('-','−')+' mm');
+  label('length',(deck-6)+' mm');
+  by('sample').style.background=closed?'#efb449':'#c6d4ec';
+  label('sampleText',closed?'Display gauge':'Ø18 mm access gauge');
+  // Compare the two gauges along Y at the upper front corner of the board.
+  const gap=start+3-(-20+2.4+Number(depth)+22*31.2/pitch);
+  const blocked=closed&&gap<0;
+  attr('warning','display',blocked?'inline':'none');
+  attr('warning','cx',start+3);attr('warning','cy',31.2);
+  by('result').className=blocked?'fail':'';
+  if(closed){
+    label('verdict',Math.abs(gap).toFixed(2)+(blocked?' mm overlap':' mm gap'));
+    label('note',blocked?'The display enters the board envelope at its upper front corner. Try a shallower display or the taller bay.':'Horizontal clearance to the display at the top of the board envelope, 31.2 mm above the bearing plane.');
+  }else{
+    label('verdict',slide?'12 mm forward':'Access from above');
+    label('note',slide?'The grip and the board move together. The roof and the lower fascia stay in place.':'The round gauge models contact on the ribbed pad. The lower fascia stays in place. This checks space for a finger approaching from above.');
+  }
+}
+for(const b of buttons)b.onclick=()=>{state[b.parentElement.dataset.key]=b.value;render()};
+render();
+</script>
+</body>
+</html>
