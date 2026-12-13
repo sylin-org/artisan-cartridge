@@ -4,6 +4,7 @@
 Artisan Cartridge System (ACS) develops a mechanical form factor for modular, repairable desktop hardware. Standardize what connects, liberate everything else. The reference enclosure draws on Sony HitBit computers. Styling, ACS-specific software and new electronics are optional. A fitted caddy and a passive fascia for an existing switch are a complete design contribution.
 
 ## Read first
+- For current CAD development, use the [workbench](engineering/workbench/README.md) and [open-bottom proposal](docs/adr/proposed-monobloc.md). The user treats the earlier archive as exploratory. New work can run independently of it. Keep 40 mm as a comparison while assessing the proposed 50 mm pitch and a removable floor. Neither proposal changes a released interface.
 - [README](README.md), [current design notebook](docs/design/family/README.md) and [proposed F1 service sequence](docs/adr/proposed-f1-front-service.md).
 - [Engineering guide](docs/engineering/START_HERE.md), [backlog](docs/engineering/BACKLOG.md) and [validation protocol](docs/engineering/VALIDATION.md).
 - The [reference index](docs/engineering/START_HERE.md#reference-material) links the original project bible, specifications, roadmap, decisions, S01-F01 silhouette and S02-A experiments. Consult the relevant evidence when comparing with that work. Leave the two repositories independent.

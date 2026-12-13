@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A sliding floor · ACS workbench</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f4f1e9;--ink:#202829;--red:#c6341e;--line:#cbc9c1;--muted:#556164;--mono:Consolas,monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1220px;margin:auto;padding:22px clamp(14px,4vw,56px)}
+header,.row,nav,.tools,.scale{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,.row,.scale{justify-content:space-between}
+header{border-top:7px solid var(--ink);padding:14px 0 8px}
+.label,small{font:bold 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+small{color:var(--muted)}
+.logo{display:inline-block;padding:4px 14px;background:var(--red);color:#fff;font:bold 16px var(--mono);letter-spacing:-.02em;border-radius:14px 3px;margin-right:8px}
+h1{font-size:clamp(30px,4vw,50px);line-height:1.05;letter-spacing:-.055em;margin:14px 0 10px}
+h2{font-size:clamp(23px,3vw,32px);letter-spacing:-.04em;line-height:1.1;margin:10px 0 12px}
+p{margin:6px 0 16px}
+.lead,footer{color:var(--muted);font-size:15px}
+.choices{margin:20px 0 14px}
+#pitches button[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+button{background:#fffcf5;border:1px solid #adb3ae;font:bold 14px var(--mono);color:inherit;padding:10px 13px;border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+button:hover{border-color:var(--red)}
+:focus-visible{outline:3px solid #357cff;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(295px,1fr);border:1px solid var(--line);background:#fffcf5}
+.stage{position:relative;background-color:#e3e4de;background-image:radial-gradient(#bec2ba 1px,transparent 1px);background-size:18px 18px;min-width:0}
+canvas{display:block;width:100%;height:clamp(390px,55vh,630px);cursor:grab;touch-action:none;filter:drop-shadow(5px 12px 8px #202d3220)}
+canvas:active{cursor:grabbing}
+.tag{position:absolute;top:14px;left:14px;font:bold 12px var(--mono);background:#fffcf5da;padding:5px 8px;border-radius:3px;pointer-events:none}
+@media(min-width:801px){.grid>section{display:flex;flex-direction:column;min-width:0}.stage{flex:1;min-height:clamp(390px,55vh,630px)}.stage canvas{position:absolute;inset:0;height:100%}}
+.hint{position:absolute;bottom:12px;text-align:center;width:100%;pointer-events:none;font:13px var(--mono)}
+.tools{background:var(--ink);color:white;padding:12px}
+.tools button{background:#30393b;border-color:#59605f;font-size:13px;padding:9px 12px}
+.tools button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.tools button:hover{border-color:var(--paper)}
+.tools .gap{flex:auto}
+aside{padding:clamp(18px,2.3vw,30px);display:flex;flex-direction:column;justify-content:center}
+aside .label{color:var(--red)}
+#note{font-size:15px}
+#legend{font-size:14px;margin:0 0 12px;padding:0;list-style:none}
+li{display:flex;align-items:center;gap:10px;margin:6px 0}
+i{width:20px;height:10px;border-radius:4px 1px;border:1px solid #0002}
+.motion{padding-top:16px;border-top:1px solid var(--line);margin-top:4px}
+output{font:bold 16px var(--mono);color:var(--red)}
+input{width:100%;margin:12px 0 0;accent-color:var(--red);cursor:pointer}
+.scale{font:12px var(--mono);color:var(--muted);margin-bottom:16px}
+#task{font-size:14px;background:#eeeae1;border-left:3px solid var(--red);padding:10px 14px;margin:0}
+footer{font-size:14px;border-top:1px solid var(--line);margin-top:18px;padding-top:12px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}canvas{height:clamp(265px,46vh,420px)}.motion{order:-1;border:0;padding-top:0}aside{padding:16px}.tools,nav{gap:5px}.tools button,button{padding:9px;font-size:12px}.lead{font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="label"><b class="logo">ACS</b> Artisan Cartridge System</span><small>Workbench &nbsp; / &nbsp; F1</small></header>
+<h1>One shell, three views</h1>
+<p class="lead">Try the sliding floor. Drag the model to turn it, then move the sliders to see how the parts separate.</p>
+<div class="row choices">
+<nav id="scenes" aria-label="Choose an assembly"></nav>
+<nav id="pitches" aria-label="Compare vertical pitches"></nav>
+</div>
+<div class="grid">
+<section>
+<div class="stage">
+<canvas tabindex="0" aria-label="Assembly. Drag to orbit, or use arrow keys and plus and minus to zoom. Press Home to reset."></canvas>
+<span class="tag" id="id"></span>
+<span class="hint">Drag to turn &nbsp; / &nbsp; Scroll to zoom</span>
+</div>
+<div class="tools">
+<button id="angled">3D</button><button id="end">Front</button><button id="side">Side</button><button id="top">Top</button>
+<span class="gap"></span><button id="less" aria-label="Zoom out">−</button><button id="more" aria-label="Zoom in">+</button><button id="reset">Reset</button>
+</div>
+</section>
+<aside>
+<div class="label" id="count"></div>
+<h2 id="title"></h2>
+<p id="note"></p>
+<ul id="legend"></ul>
+<div class="motion" id="floorControl">
+<div class="row"><label for="floor"><strong>Pull floor forward</strong></label><output id="floorOut" for="floor"></output></div>
+<input type="range" min="0" max="__TRAVEL__" step="1" value="74" id="floor">
+<div class="scale"><span>Seated</span><span>__TRAVEL__ mm</span></div>
+</div>
+<div class="motion" id="ribbonControl">
+<div class="row"><label for="ribbon"><strong>Slide ribbons rearward</strong></label><output id="ribbonOut" for="ribbon"></output></div>
+<input type="range" min="0" max="__TRAVEL__" step="1" value="0" id="ribbon">
+<div class="scale"><span>Seated</span><span>__TRAVEL__ mm</span></div>
+</div>
+<p id="task"></p>
+</aside>
+</div>
+<footer><strong>What you’re seeing.</strong> A concept with a __WIDTH__ × __DEPTH__ mm shell. Vertical pitch is the height added by one cartridge. The sliders illustrate straight travel of the exported meshes in millimetres. The viewer does not test collisions, locking, print fit or strength.</footer>
+<noscript>Enable JavaScript in a local browser to turn the parts.</noscript>
+</main>
+<script>
+'use strict';
+const models=__MESHES__;
+const by=id=>document.getElementById(id);
+const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d');
+const scenes=[
+  ['01  Monobloc','The open shell',
+   'A continuous roof joins the two sides. This single piece leaves the whole underside open.',
+   'Choose Front to look through the empty shell. Drag downward to see the roof.',
+   ['lower']],
+  ['02  Stack','A shared boundary',
+   'The lower roof sits below the next bay. A long joining ribbon spans the seam on each side.',
+   'Choose Side and slide the ribbons back. Trace where each one meets both shells.',
+   ['lower','upper','left','right']],
+  ['03  Floor','The caddy is the floor',
+   'The red floor slides out through the front of the upper bay. Both shells stay in place.',
+   'Pull the floor all the way out. Choose Top to see where the finger grip sits, then return to 3D.',
+   ['lower','upper','left','right','floor']]
+];
+const colors={lower:'#3e494f',upper:'#536068',left:'#fa8239',right:'#fa8239',floor:'#e33c24'};
+let index=2,variant=0,yaw,pitch,zoom=1,queued=false,preset='angled';
+if(models.length>1){
+  const label=document.createElement('small');
+  label.textContent='Pitch';by('pitches').append(label);
+  models.forEach((model,i)=>{
+    const b=document.createElement('button');
+    b.textContent=model.pitch+' mm';
+    b.onclick=()=>{variant=i;draw()};
+    by('pitches').append(b);
+  });
+}
+const views=['angled','end','side','top'];
+const buttons=scenes.map((s,i)=>{
+  const b=document.createElement('button');
+  b.textContent=s[0];by('scenes').append(b);b.onclick=()=>select(i);return b;
+});
+function select(i){
+  index=i;
+  const [name,title,note,task]=scenes[i];
+  buttons.forEach((button,n)=>button.setAttribute('aria-pressed',i===n));
+  by('count').textContent='F1 / '+name;
+  for(const [key,value] of Object.entries({title,note,task}))by(key).textContent=value;
+  by('floorControl').hidden=i<2;
+  by('ribbonControl').hidden=i===0;
+  by('legend').replaceChildren();
+  const legend=[['lower','Graphite shell'],['right','Joining ribbons'],['floor','Sliding floor']];
+  for(const [part,label] of legend.slice(0,i+1)){
+    const li=document.createElement('li'),swatch=document.createElement('i');
+    swatch.style.background=colors[part];li.append(swatch,label);by('legend').append(li);
+  }
+  view('angled');
+}
+function view(name){
+  preset=name;zoom=1;
+  [yaw,pitch]={angled:[.57,.26],end:[0,0],side:[Math.PI/2,0],top:[0,Math.PI/2]}[name];
+  draw();
+}
+views.forEach(name=>by(name).onclick=()=>view(name));
+by('reset').onclick=()=>{by('floor').value=74;by('ribbon').value=0;select(index)};
+function magnify(factor){zoom=Math.min(6,Math.max(.6,zoom*factor));draw()}
+by('less').onclick=()=>magnify(.8);
+by('more').onclick=()=>magnify(1.25);
+function turn(dx,dy){
+  yaw+=dx; pitch=Math.min(Math.PI/2,Math.max(-Math.PI/2,pitch+dy));
+  preset=null;draw();
+}
+let drag=null;
+canvas.onpointerdown=e=>{
+  if(!e.isPrimary)return;
+  canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY];
+};
+canvas.onpointermove=e=>{
+  if(!drag||!canvas.hasPointerCapture(e.pointerId))return;
+  turn((drag[0]-e.clientX)*.01,(e.clientY-drag[1])*.01);drag=[e.clientX,e.clientY];
+};
+canvas.onlostpointercapture=()=>drag=null;
+canvas.onwheel=e=>{e.preventDefault();magnify(Math.pow(1.0015,-e.deltaY))};
+canvas.onkeydown=e=>{
+  const arrows={ArrowLeft:[.15,0],ArrowRight:[-.15,0],ArrowUp:[0,.15],ArrowDown:[0,-.15]};
+  if(arrows[e.key])turn(...arrows[e.key]);
+  else if(e.key==='Home')by('reset').click();
+  else if(['+','=','-'].includes(e.key))magnify(e.key==='-'?.8:1.25);
+  else return;
+  e.preventDefault();
+};
+by('floor').oninput=by('ribbon').oninput=draw;
+window.addEventListener('resize',draw);
+function draw(){
+  by('id').textContent=models[variant].pitch+' mm pitch  ·  Concept';
+  by('pitches').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',variant===i));
+  for(const name of ['floor','ribbon'])by(name+'Out').textContent=by(name).value+' mm';
+  views.forEach(name=>by(name).setAttribute('aria-pressed',name===preset));
+  if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;render()})}
+}
+
+// CPU z-buffer keeps the page usable offline and without WebGL drivers.
+function render(){
+  const ratio=Math.min(2,1300/canvas.clientWidth);
+  const w=canvas.width=Math.round(canvas.clientWidth*ratio);
+  const h=canvas.height=Math.round(canvas.clientHeight*ratio);
+  if(!w||!h)return;
+  const pixels=ctx.createImageData(w,h),rgba=pixels.data;
+  const depth=new Float32Array(w*h).fill(-Infinity);
+  const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+  let xmin=Infinity,ymin=Infinity,xmax=-Infinity,ymax=-Infinity;
+  // Fit the union of both projections to keep the scale and center fixed
+  // across pitch changes. Only the selected assembly is rasterized.
+  const parts=models.map(({meshes})=>scenes[index][4].map(name=>{
+    const {vertices,faces}=meshes[name];
+    const shift={floor:-Number(by('floor').value),left:+by('ribbon').value,right:+by('ribbon').value}[name]||0;
+    const points=vertices.map(([x,y,z])=>{
+      y+=shift;
+      const d=x*sy-y*cy, u=x*cy+y*sy, v=d*sp-z*cp;
+      xmin=Math.min(xmin,u);xmax=Math.max(xmax,u);ymin=Math.min(ymin,v);ymax=Math.max(ymax,v);
+      return [u,v,d*cp+z*sp];
+    });
+    const rgb=colors[name].slice(1).match(/../g).map(s=>parseInt(s,16));
+    return {points,faces,rgb};
+  }))[variant];
+  const scale=zoom*Math.min(.88*w/(xmax-xmin),.78*h/(ymax-ymin));
+  for(const {points,faces,rgb} of parts){
+    for(const p of points){
+      p[0]=(p[0]-(xmin+xmax)/2)*scale+w/2;
+      p[1]=(p[1]-(ymin+ymax)/2)*scale+h/2;
+      p[2]*=scale;
+    }
+    for(const [i,j,k] of faces){
+      const [x,y,z]=points[i],[u,v,t]=points[j],[a,b,c]=points[k];
+      const dx=u-x,dy=v-y,dz=t-z,ex=a-x,ey=b-y,ez=c-z;
+      const area=dx*ey-dy*ex;
+      if(Math.abs(area)<1e-8)continue;
+      const nx=(dy*ez-dz*ey)/area,ny=(dz*ex-dx*ez)/area;
+      const light=(.84-.2*nx-.50*ny)/Math.hypot(nx,ny,1);
+      const factor=.55+.65*Math.max(0,light);
+      const spec=24*Math.pow(Math.max(0,light),12);
+      const [red,green,blue]=rgb.map(ch=>ch*factor+spec);
+      const left=Math.max(0,Math.ceil(Math.min(x,u,a))),right=Math.min(w-1,Math.floor(Math.max(x,u,a)));
+      const top=Math.max(0,Math.ceil(Math.min(y,v,b))),bottom=Math.min(h-1,Math.floor(Math.max(y,v,b)));
+      for(let row=top;row<=bottom;row++){
+        for(let col=left;col<=right;col++){
+          const m=((col-x)*ey-(row-y)*ex)/area,n=((row-y)*dx-(col-x)*dy)/area;
+          if(m< -1e-8||n< -1e-8||m+n>1.00000001)continue;
+          const pos=row*w+col,dist=z+m*dz+n*ez;
+          if(dist<=depth[pos])continue;
+          depth[pos]=dist;
+          const q=4*pos;
+          rgba[q]=red;rgba[q+1]=green;rgba[q+2]=blue;rgba[q+3]=255;
+        }
+      }
+    }
+  }
+  // Mark depth breaks, avoiding outlines on the individual STL triangles.
+  for(let i=w;i<depth.length-w;i++){
+    const z=depth[i];
+    if(z===-Infinity)continue;
+    if(Math.max(depth[i-1],depth[i+1],depth[i-w],depth[i+w])-z>5){
+      rgba[4*i]*=.55;rgba[4*i+1]*=.55;rgba[4*i+2]*=.55;
+    }
+  }
+  ctx.putImageData(pixels,0,0);
+}
+select(2);
+</script>
+</body>
+</html>

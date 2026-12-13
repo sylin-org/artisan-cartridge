@@ -4,6 +4,10 @@
 
 Start with the [current design notebook](../design/family/README.md). It explains why a simple switch and two independently controlled computers can share a shell. [Genesis](../design/GENESIS.md) covers the design language, click and bump, replaceable wear parts and first experiments. Open [ACS-Genesis.html](../design/ACS-Genesis.html) locally for an offline critique of the original studies.
 
+## Start at the workbench
+
+The [development environment](../../engineering/workbench/README.md) builds a self-contained F1 study in Python and Open CASCADE. Blender provides the studio view. A local browser provides direct inspection and a 40 vs 50 mm comparison. The [open-bottom proposal](../adr/proposed-monobloc.md) records the questions this model can answer. Start here for new work. The older joinery sketches are optional historical references.
+
 ## First Contact
 
 The first physical scope is F1 / W1 / H1 / D1 at a nominal 40 mm vertical pitch. Start with inert coupons. Keep H2 and repeated caddies in mind when choosing datums. The first donor candidate is the standard Dell Wyse 5070. Measure the actual board before making a fit claim. Use the [donor worksheet](../design/DONOR.md).

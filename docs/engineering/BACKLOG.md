@@ -15,6 +15,12 @@ Status: planning, not validated hardware. User has narrowed the first fabricatio
 | ACS-090 | P2 | Inert mechanical qualification | User-approved loads, controlled fixtures, creep/fatigue and service tests; no rated claims until evidence supports them |
 | ACS-100 | Later | Powered F1 reference and ecosystem | Actual cooling, guarding, grounding, temperature and independent service qualified; then consider multiplier variants and release |
 
+## Current workbench
+
+The [first development build](../../engineering/workbench/README.md) exercises ACS-020 and ACS-030 on the [monobloc and sliding-floor proposal](../adr/proposed-monobloc.md). Two pitches, a single-piece shell, a pair of removable ribbons and a sliding floor now have reproducible CAD and a visual review. Positive axial catches, the foundation, two-sided stiffness under load, the fascia and the complete donor service sequence remain open. The kit of separate panels remains a design choice for comparison.
+
+Next, test whether a bottomless shell can accept its floor with a neighboring cartridge missing, then with one above and below. Include an off-center pull and the release motion. Measure the change in runner spacing at both ends. Record the free span, unsupported travel and cable path needed by the proposed folding console.
+
 ## First iteration boundaries
 
 Begin with ACS-010 and ACS-020. Use the [reference index](START_HERE.md#reference-material) when comparing the original joints. If feasible, prototype one reversible axial lock under ACS-030. Record which specific interface each result covers. Keep S01 as the visual control and leave printer selection open. A 256 mm or larger nominal bed is the current screening target. Check the usable area for each machine and profile.
