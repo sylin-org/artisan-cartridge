@@ -10,6 +10,10 @@ Artisan Cartridge System (ACS) is a family of printable, repairable enclosures f
 
 [Explore the designs](docs/design/family/README.md) · [Browse the original six studies](docs/design/genesis/README.md) · [Start engineering](docs/engineering/START_HERE.md)
 
+**Watch the two arrows meet.** [Try the side releases and flush ribbons](engineering/line-01/README.md). The ivory tips show where to stop. The little tooth at the top rises to complete the diagonal. [See the last 17 mm with sound](engineering/line-01/Click.mp4).
+
+[![CAD close-up of the pressure cap, paired registration arrows and raked LOCK lettering](engineering/line-01/Detail.png)](engineering/line-01/README.md)
+
 **Service the middle cartridge.** [Operate an F1 TWIN](engineering/live-01/README.md) or [watch the 12-second cycle](engineering/live-01/Service.mp4). Release either catch first, remove the whole front and pull both boards out between two stationary neighbors. Try closing it with the caddy 4 mm short. Then try an empty bay and watch the two little windows.
 
 [![CAD render of the TWIN caddy fully extended and the entire fascia carried to the left](engineering/live-01/Live.png)](engineering/live-01/README.md)

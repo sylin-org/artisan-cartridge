@@ -1,0 +1,189 @@
+{
+  "solids": 72,
+  "pair_count": 2556,
+  "limit_mm3": 1e-05,
+  "sampled_positions": 259,
+  "by_destination": {
+    "Start": 1,
+    "Squeeze": 8,
+    "Front clear": 17,
+    "Refit": 17,
+    "Caps latched": 8,
+    "Tab down": 8,
+    "Short": 5,
+    "Ribbon out": 20,
+    "Aligned": 21,
+    "Ribbon locked": 8,
+    "Press both": 8,
+    "Lift free": 17,
+    "Park": 24,
+    "Caddy out": 24,
+    "Caddy home": 24,
+    "Align front": 24,
+    "Return": 17,
+    "Closed": 8
+  },
+  "blocked_mm3": {
+    "right0": {
+      "housing / rightHook": 4.608
+    },
+    "right1.5": {
+      "housing / rightHook": 0.288
+    },
+    "rightStop": {
+      "rightCap / rightHook": 35.968
+    },
+    "left0": {
+      "housing / leftHook": 4.608
+    },
+    "left1.5": {
+      "housing / leftHook": 0.288
+    },
+    "leftStop": {
+      "leftCap / leftHook": 35.968
+    },
+    "key+0.4": {
+      "housing / rightBaseKey": 0.28
+    },
+    "key+1": {
+      "housing / rightBaseKey": 1.96
+    },
+    "forward": {
+      "lowerShell / rightBaseRibbon": 1.796611,
+      "housing / rightBaseRibbon": 1.588685
+    },
+    "overpress": {
+      "rightBaseKey / rightBaseRibbon": 1.267
+    },
+    "jam": {
+      "rightBaseKey / rightBaseRibbon": 2.151907
+    },
+    "short": {
+      "housing / rightBaseKey": 12.344
+    }
+  },
+  "short_seat_4_mm_still_latches": true,
+  "registration": [
+    {
+      "axis": "x",
+      "shift": -0.35,
+      "ribbon_follows_fraction": 0,
+      "blocked_mm3": {}
+    },
+    {
+      "axis": "x",
+      "shift": -0.35,
+      "ribbon_follows_fraction": 0.5,
+      "blocked_mm3": {}
+    },
+    {
+      "axis": "x",
+      "shift": 0.35,
+      "ribbon_follows_fraction": 0,
+      "blocked_mm3": {
+        "housing / rightBaseRibbon": 127.430831,
+        "housing / rightBaseKey": 2.243
+      }
+    },
+    {
+      "axis": "x",
+      "shift": 0.35,
+      "ribbon_follows_fraction": 0.5,
+      "blocked_mm3": {}
+    },
+    {
+      "axis": "y",
+      "shift": -0.35,
+      "ribbon_follows_fraction": 0,
+      "blocked_mm3": {
+        "housing / rightBaseKey": 0.14
+      }
+    },
+    {
+      "axis": "y",
+      "shift": -0.35,
+      "ribbon_follows_fraction": 1,
+      "blocked_mm3": {}
+    },
+    {
+      "axis": "y",
+      "shift": 0.35,
+      "ribbon_follows_fraction": 0,
+      "blocked_mm3": {
+        "housing / rightBaseKey": 0.084
+      }
+    },
+    {
+      "axis": "y",
+      "shift": 0.35,
+      "ribbon_follows_fraction": 1,
+      "blocked_mm3": {}
+    }
+  ],
+  "arrow_centers_y_mm": {
+    "leftBase": [
+      31.6,
+      31.6
+    ],
+    "leftTop": [
+      31.6,
+      31.6
+    ],
+    "rightBase": [
+      31.6,
+      31.6
+    ],
+    "rightTop": [
+      31.6,
+      31.6
+    ]
+  },
+  "arrow_mismatch_y_mm_at_5_short": 5.0,
+  "reach": {
+    "radius_mm": 9,
+    "center_at_contact_abs_x_y_z_mm": [
+      118.45,
+      -7.3,
+      21
+    ],
+    "inward_travel_mm": [
+      0.0,
+      0.5,
+      1.0,
+      1.5,
+      2.0
+    ],
+    "signed_margin_mm": {
+      "right": {
+        "exposed_press": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "neighbor_at_contact_by_pitch_mm": {
+          "220": -7.85,
+          "226.5": -9.0,
+          "232": -4.9,
+          "237": 0.1
+        }
+      },
+      "left": {
+        "exposed_press": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "neighbor_at_contact_by_pitch_mm": {
+          "220": -7.85,
+          "226.5": -9.0,
+          "232": -4.9,
+          "237": 0.1
+        }
+      }
+    }
+  }
+}
