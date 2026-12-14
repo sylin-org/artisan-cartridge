@@ -2,6 +2,8 @@
 
 [Open the offline model](Line.html) · [Watch the four-second close-up](Click.mp4) · [Download the CAD kit](ACS-kit.zip)
 
+Next experiment · [Compare three pressure-tab lengths and the effect of a beveled opening](../pad-01/README.md).
+
 [![F1 stack with an uninterrupted front, a ribbed pressure pad, two flush red ribbons and cream locking marks](Line.png)](Line.html)
 
 The creator's sketch put an orange pressure tab on the cap, gave the blue ribbon end the same slope as the lozenge and drew two black lines down the case. In this experiment the last part of the line moves.

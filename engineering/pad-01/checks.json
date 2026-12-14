@@ -1,0 +1,441 @@
+{
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Windows",
+    "architecture": "AMD64",
+    "ocp": "8.0.1.1",
+    "vtk": "9.6.2",
+    "packages": {
+      "cadquery-ocp": "8.0.1.1.0",
+      "cadquery-ocp-proxy": "8.0.1.1.0",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "fonttools": "4.69.1",
+      "kiwisolver": "1.5.1",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "pyparsing": "3.3.3",
+      "python-dateutil": "2.9.0.post0",
+      "six": "1.17.0",
+      "vtk": "9.6.2"
+    },
+    "reference_box_mm3": 1000.0,
+    "blender": "Blender 5.2.3 LTS"
+  },
+  "cases": {
+    "31": {
+      "length_mm": 31,
+      "bevel_mm": 0,
+      "ribs": 9,
+      "left": {
+        "Cap": {
+          "volume_mm3": 14335.151999999362,
+          "step_mm3": 14335.151999999362,
+          "bounds_mm": [
+            -109.5,
+            -35.78,
+            0.3999999999933834,
+            -98.0,
+            20.98,
+            39.60000000000662
+          ],
+          "triangles": 56,
+          "mesh_mm3": 14335.150981
+        },
+        "Hook": {
+          "volume_mm3": 1804.5090000000841,
+          "step_mm3": 1804.5090000000841,
+          "bounds_mm": [
+            -109.45,
+            -26.15,
+            14.999999999997975,
+            -102.8,
+            33.0,
+            27.000000000002025
+          ],
+          "triangles": 200,
+          "mesh_mm3": 1804.508526
+        },
+        "test": {
+          "gauge": {
+            "center_y_mm": -7.3,
+            "center_margin_mm": 0.448,
+            "toward_front_mm": 9.42,
+            "toward_rear_mm": 9.49,
+            "down_on_rake_mm": 0.68,
+            "up_on_rake_mm": 0.68,
+            "adjacent_ribs_clear": true,
+            "one_mm_vertical_clear": false
+          },
+          "press_samples": 9,
+          "extraction_samples": 19,
+          "pull_interference_mm3": [
+            4.608,
+            0.288
+          ],
+          "stop_mm3": 35.968
+        }
+      },
+      "right": {
+        "Cap": {
+          "volume_mm3": 14335.15199999934,
+          "step_mm3": 14335.15199999934,
+          "bounds_mm": [
+            98.0,
+            -35.78,
+            0.3999999999933834,
+            109.5,
+            20.98,
+            39.60000000000662
+          ],
+          "triangles": 56,
+          "mesh_mm3": 14335.150969
+        },
+        "Hook": {
+          "volume_mm3": 1804.5090000000755,
+          "step_mm3": 1804.5090000000755,
+          "bounds_mm": [
+            102.8,
+            -26.15,
+            14.999999999997975,
+            109.45,
+            33.0,
+            27.000000000002025
+          ],
+          "triangles": 200,
+          "mesh_mm3": 1804.508526
+        },
+        "test": {
+          "gauge": {
+            "center_y_mm": -7.3,
+            "center_margin_mm": 0.448,
+            "toward_front_mm": 9.42,
+            "toward_rear_mm": 9.49,
+            "down_on_rake_mm": 0.68,
+            "up_on_rake_mm": 0.68,
+            "adjacent_ribs_clear": true,
+            "one_mm_vertical_clear": false
+          },
+          "press_samples": 9,
+          "extraction_samples": 19,
+          "pull_interference_mm3": [
+            4.608,
+            0.288
+          ],
+          "stop_mm3": 35.968
+        }
+      }
+    },
+    "19flat": {
+      "length_mm": 19,
+      "bevel_mm": 0,
+      "ribs": 5,
+      "left": {
+        "Cap": {
+          "volume_mm3": 15455.103999999998,
+          "step_mm3": 15455.103999999312,
+          "bounds_mm": [
+            -109.5,
+            -35.78,
+            0.3999999999999986,
+            -98.0,
+            20.980000000000004,
+            39.60000000000001
+          ],
+          "triangles": 60,
+          "mesh_mm3": 15455.10298
+        },
+        "Hook": {
+          "volume_mm3": 1195.2090000000019,
+          "step_mm3": 1195.2090000000262,
+          "bounds_mm": [
+            -109.45,
+            -14.149999999999999,
+            15.0,
+            -102.8,
+            33.0,
+            27.0
+          ],
+          "triangles": 128,
+          "mesh_mm3": 1195.208576
+        },
+        "test": {
+          "gauge": {
+            "center_y_mm": -1.3,
+            "center_margin_mm": 0.448,
+            "toward_front_mm": 3.42,
+            "toward_rear_mm": 3.32,
+            "down_on_rake_mm": 0.68,
+            "up_on_rake_mm": 0.68,
+            "adjacent_ribs_clear": true,
+            "one_mm_vertical_clear": false
+          },
+          "press_samples": 9,
+          "extraction_samples": 19,
+          "pull_interference_mm3": [
+            4.608,
+            0.288
+          ],
+          "stop_mm3": 22.528
+        }
+      },
+      "right": {
+        "Cap": {
+          "volume_mm3": 15455.104000000008,
+          "step_mm3": 15455.103999999314,
+          "bounds_mm": [
+            98.0,
+            -35.78,
+            0.3999999999999986,
+            109.50000000000003,
+            20.980000000000004,
+            39.60000000000001
+          ],
+          "triangles": 60,
+          "mesh_mm3": 15455.102987
+        },
+        "Hook": {
+          "volume_mm3": 1195.209000000002,
+          "step_mm3": 1195.2090000000353,
+          "bounds_mm": [
+            102.8,
+            -14.149999999999999,
+            15.0,
+            109.45,
+            33.0,
+            27.0
+          ],
+          "triangles": 128,
+          "mesh_mm3": 1195.208576
+        },
+        "test": {
+          "gauge": {
+            "center_y_mm": -1.3,
+            "center_margin_mm": 0.448,
+            "toward_front_mm": 3.42,
+            "toward_rear_mm": 3.32,
+            "down_on_rake_mm": 0.68,
+            "up_on_rake_mm": 0.68,
+            "adjacent_ribs_clear": true,
+            "one_mm_vertical_clear": false
+          },
+          "press_samples": 9,
+          "extraction_samples": 19,
+          "pull_interference_mm3": [
+            4.608,
+            0.288
+          ],
+          "stop_mm3": 22.528
+        }
+      }
+    },
+    "19": {
+      "length_mm": 19,
+      "bevel_mm": 0.8,
+      "ribs": 5,
+      "left": {
+        "Cap": {
+          "volume_mm3": 15433.55733333333,
+          "step_mm3": 15433.557333332694,
+          "bounds_mm": [
+            -109.5000001,
+            -35.7800001,
+            0.3999999,
+            -98.0,
+            20.980000100000005,
+            39.6000001
+          ],
+          "triangles": 76,
+          "mesh_mm3": 15433.556225
+        },
+        "Hook": {
+          "volume_mm3": 1195.2090000000019,
+          "step_mm3": 1195.2090000000262,
+          "bounds_mm": [
+            -109.45,
+            -14.149999999999999,
+            15.0,
+            -102.8,
+            33.0,
+            27.0
+          ],
+          "triangles": 128,
+          "mesh_mm3": 1195.208576
+        },
+        "test": {
+          "gauge": {
+            "center_y_mm": -1.3,
+            "center_margin_mm": 1.006,
+            "toward_front_mm": 4.22,
+            "toward_rear_mm": 4.12,
+            "down_on_rake_mm": 1.48,
+            "up_on_rake_mm": 1.48,
+            "adjacent_ribs_clear": true,
+            "one_mm_vertical_clear": true
+          },
+          "press_samples": 9,
+          "extraction_samples": 19,
+          "pull_interference_mm3": [
+            4.608,
+            0.288
+          ],
+          "stop_mm3": 22.528
+        }
+      },
+      "right": {
+        "Cap": {
+          "volume_mm3": 15433.557333333334,
+          "step_mm3": 15433.557333332692,
+          "bounds_mm": [
+            98.0,
+            -35.7800001,
+            0.3999999,
+            109.50000010000002,
+            20.980000100000005,
+            39.6000001
+          ],
+          "triangles": 76,
+          "mesh_mm3": 15433.556233
+        },
+        "Hook": {
+          "volume_mm3": 1195.209000000002,
+          "step_mm3": 1195.2090000000353,
+          "bounds_mm": [
+            102.8,
+            -14.149999999999999,
+            15.0,
+            109.45,
+            33.0,
+            27.0
+          ],
+          "triangles": 128,
+          "mesh_mm3": 1195.208576
+        },
+        "test": {
+          "gauge": {
+            "center_y_mm": -1.3,
+            "center_margin_mm": 1.006,
+            "toward_front_mm": 4.22,
+            "toward_rear_mm": 4.12,
+            "down_on_rake_mm": 1.48,
+            "up_on_rake_mm": 1.48,
+            "adjacent_ribs_clear": true,
+            "one_mm_vertical_clear": true
+          },
+          "press_samples": 9,
+          "extraction_samples": 19,
+          "pull_interference_mm3": [
+            4.608,
+            0.288
+          ],
+          "stop_mm3": 22.528
+        }
+      }
+    },
+    "13": {
+      "length_mm": 13,
+      "bevel_mm": 0.8,
+      "ribs": 3,
+      "left": {
+        "Cap": {
+          "volume_mm3": 15972.117333333332,
+          "step_mm3": 15972.117333332717,
+          "bounds_mm": [
+            -109.5000001,
+            -35.7800001,
+            0.3999999,
+            -98.0,
+            20.980000100000005,
+            39.6000001
+          ],
+          "triangles": 76,
+          "mesh_mm3": 15972.116262
+        },
+        "Hook": {
+          "volume_mm3": 909.2790000000016,
+          "step_mm3": 909.2790000000018,
+          "bounds_mm": [
+            -109.45,
+            -8.149999999999999,
+            15.0,
+            -102.8,
+            33.0,
+            27.0
+          ],
+          "triangles": 96,
+          "mesh_mm3": 909.27859
+        },
+        "test": {
+          "gauge": {
+            "center_y_mm": 1.7,
+            "center_margin_mm": 0.656,
+            "toward_front_mm": 1.22,
+            "toward_rear_mm": 1.12,
+            "down_on_rake_mm": 1.48,
+            "up_on_rake_mm": 1.48,
+            "adjacent_ribs_clear": false,
+            "one_mm_vertical_clear": true
+          },
+          "press_samples": 9,
+          "extraction_samples": 19,
+          "pull_interference_mm3": [
+            4.608,
+            0.288
+          ],
+          "stop_mm3": 15.808
+        }
+      },
+      "right": {
+        "Cap": {
+          "volume_mm3": 15972.117333333337,
+          "step_mm3": 15972.11733333272,
+          "bounds_mm": [
+            98.0,
+            -35.7800001,
+            0.3999999,
+            109.50000010000002,
+            20.980000100000005,
+            39.6000001
+          ],
+          "triangles": 76,
+          "mesh_mm3": 15972.11627
+        },
+        "Hook": {
+          "volume_mm3": 909.2790000000016,
+          "step_mm3": 909.2790000000141,
+          "bounds_mm": [
+            102.8,
+            -8.149999999999999,
+            15.0,
+            109.45,
+            33.0,
+            27.0
+          ],
+          "triangles": 96,
+          "mesh_mm3": 909.27859
+        },
+        "test": {
+          "gauge": {
+            "center_y_mm": 1.7,
+            "center_margin_mm": 0.656,
+            "toward_front_mm": 1.22,
+            "toward_rear_mm": 1.12,
+            "down_on_rake_mm": 1.48,
+            "up_on_rake_mm": 1.48,
+            "adjacent_ribs_clear": false,
+            "one_mm_vertical_clear": true
+          },
+          "press_samples": 9,
+          "extraction_samples": 19,
+          "pull_interference_mm3": [
+            4.608,
+            0.288
+          ],
+          "stop_mm3": 15.808
+        }
+      }
+    }
+  }
+}

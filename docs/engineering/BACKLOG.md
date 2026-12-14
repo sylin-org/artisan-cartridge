@@ -17,6 +17,8 @@ Status: planning, not validated hardware. User has narrowed the first fabricatio
 
 ## Current workbench
 
+For ACS-040 the [short pad comparison](../../engineering/pad-01/README.md) favors the 19 mm five-rib pad and a small mouth bevel. Before choosing it, check the thin rear rim, assembly of the covered stem, spring return, comfort and side access. The separate tray catch remains open.
+
 The [pressure cap and ribbon experiment](../../engineering/line-01/README.md) separates front retention from the caddy and proposes a flush track. ACS-030 now has a positive axial obstruction in a sampled rigid model. Next test the tooth keeper, spring, tolerance stack, one-shoe false engagement and a jammed key. For ACS-040 compare front access to a side pressure tab between horizontal neighbors. For ACS-070 restore independent caddy retention and short-seat indication. [Decision still open](../adr/proposed-f1-side-index.md).
 
 The [TWIN service model](../../engineering/live-01/README.md) integrates two wall bolts, caddy pins, moving shutters and blind guide ends in a 40 mm middle bay. ACS-030 and ACS-070 remain open. The current checks cover one-sided retention, empty and short seating, guide float and sampled motion. For the [paired catches proposal](../adr/proposed-f1-paired-catches.md), compare a corner coupon with and without its replaceable detent. Measure end position, oblique flag visibility, slider drift and the effort to release each side. Test a skewed tray and a jammed side. Keep the independent cap catches, ribbon end locks, board retention and structural qualification separate.
