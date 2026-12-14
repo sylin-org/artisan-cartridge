@@ -6,9 +6,15 @@ Artisan Cartridge System (ACS) is a family of printable, repairable enclosures f
 
 [![Graphite F1 concept. A vermilion sleeve wraps around a charcoal enclosure with a sloped three-piece front and a ribbed rear.](docs/design/previews/graphite.webp)](docs/design/family/graphite.png)
 
-*Graphite · F1 design study. All illustrations here are AI-generated concepts. The first mechanical interfaces are still experimental.*
+*Graphite · F1 concept illustration. The first mechanical interfaces are still experimental.*
 
 [Explore the designs](docs/design/family/README.md) · [Browse the original six studies](docs/design/genesis/README.md) · [Start engineering](docs/engineering/START_HERE.md)
+
+**Service the middle cartridge.** [Operate an F1 TWIN](engineering/live-01/README.md) or [watch the 12-second cycle](engineering/live-01/Service.mp4). Release either catch first, remove the whole front and pull both boards out between two stationary neighbors. Try closing it with the caddy 4 mm short. Then try an empty bay and watch the two little windows.
+
+[![CAD render of the TWIN caddy fully extended and the entire fascia carried to the left](engineering/live-01/Live.png)](engineering/live-01/README.md)
+
+*This view comes from the dimensioned CAD assembly. The catches are a proposal under test. The gallery below shows concept illustrations.*
 
 **Try the working CAD study.** [Review the sloping front](engineering/delta-front/README.md) or double-click `ACS.cmd` in a checkout. The red diagonal shows where each wall meets the removable fascia. Turn the shell, pull out the floor, slide back the joining ribbons and compare 40 mm with 50 mm. The offline review runs in a browser.
 

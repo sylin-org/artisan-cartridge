@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACS • TWIN / F1 — Service bench</title>
+<style>
+:root{--paper:#f3f1ea;--ink:#202e33;--line:#c9cdc6;--red:#cb381e;--green:#54e4ae;--mono:"Cascadia Mono",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,sans-serif}
+main{max-width:1650px;margin:auto;padding:clamp(12px,2.5vw,36px)}
+header,nav,.row,footer,.panel section>div,.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding:0 0 20px;border-bottom:3px solid}
+.brand{font:italic 950 34px/.96 Arial,sans-serif;letter-spacing:-.085em}
+.brand i{display:inline-block;width:.34em;height:.82em;background:var(--red);transform:skew(-12deg);margin-left:7px;box-shadow:5px 0 var(--paper),10px 0 var(--red)}
+.mono,small,output{font:600 12px/1.45 var(--mono);letter-spacing:.065em;text-transform:uppercase}
+header .mono{margin-left:21px}
+h1{margin:0;font-size:clamp(24px,2.7vw,39px);line-height:1.13;letter-spacing:-.045em}
+.top{padding:18px 0}
+button{font:650 14px/1.2 "Segoe UI",system-ui,sans-serif;cursor:pointer;color:inherit;padding:10px 15px;border:1px solid var(--line);border-radius:5px;background:#fdfcf7;min-height:41px;transition:background .12s}
+button:hover{background:#eae7dd;border-color:#596467}
+button:focus-visible,input:focus-visible{outline:3px solid #129d83;outline-offset:3px}
+button:active{transform:translateY(1px)}
+button[aria-pressed=true],#play{background:var(--ink);color:white;border-color:var(--ink)}
+#play{padding-inline:21px;min-width:135px}
+#play:hover{background:#38505a}
+#play[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,320px);gap:20px}
+.viewer{min-width:0;display:flex;flex-direction:column;background:#e5e4dd;border-radius:8px;border:1px solid #c6c8bf;overflow:hidden}
+nav{flex-wrap:wrap;justify-content:flex-start;gap:4px;padding:10px}
+nav button{background:transparent;border-color:transparent;padding:7px 12px;min-height:35px}
+.view{position:relative;flex:1;min-height:clamp(365px,52vh,820px);background:radial-gradient(ellipse,#f9f8f3 3%,#e5e4dd 74%)}
+canvas{position:absolute;width:100%;height:100%;inset:0;cursor:grab;touch-action:none;filter:drop-shadow(0 15px 13px #14232820)}
+canvas:active{cursor:grabbing}
+#caption{padding:12px 17px 15px;margin:0;font-size:14px;min-height:68px;max-width:78ch}
+.toolbar{display:flex;position:absolute;right:12px;bottom:0;gap:3px}
+.toolbar button{min-width:33px;min-height:34px;padding:5px;background:#fff9;font-size:15px}
+.panel{background:#26343a;color:#f4f1e9;padding:20px;border-radius:8px;display:flex;flex-direction:column}
+.panel section{margin-bottom:15px;padding-bottom:16px;border-bottom:1px solid #677176}
+.panel section>div{margin-bottom:10px}
+.panel small{color:#c3cfcf}
+.panel button{color:var(--ink);flex:1;border:1px solid transparent;background:#ebeae1}
+.panel button:hover{background:white}
+.panel .row{margin-bottom:0}
+#left,#right{background:#fac16c}
+#front,#pull{width:100%}
+#front{background:#d83c24;color:white}
+#front:hover{background:#f0472a}
+output{color:#f2f3ea}
+.marks{display:flex;gap:9px;align-items:center}
+.marks i{height:13px;width:13px;box-shadow:inset 0 0 0 2px #10191c;border-radius:2px;background:#10191c}
+.marks i[data-on=yes]{background:var(--green)}
+input[type=range]{width:100%;margin:0 0 9px;accent-color:#ff6347}
+.panel .tests button{background:none;color:inherit;border-color:#738287}
+.panel .tests button:hover{background:#405359}
+.tests{margin-top:9px}
+#notice{min-height:4.4em;margin:16px 0 0;color:#e2e8e6;font-size:14px}
+#notice[data-level=stop]{color:#ffd28f}
+footer{margin-top:18px;border-top:1px solid #bac1bb;padding-top:12px;align-items:flex-start;color:#4b585c;font-size:13px}
+footer p{margin:0;max-width:72ch}
+footer .mono{text-align:right}
+@media(max-width:900px){.layout{grid-template-columns:1fr;gap:12px}.panel{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel section{margin:0;padding:0;border:0}.view{min-height:clamp(260px,42vh,520px)}.top{flex-wrap:wrap}#caption{min-height:0}#notice{min-height:0}.top .row{gap:6px}}
+@media(max-width:560px){header{padding-bottom:13px}header .mono{display:none}nav{gap:1px;padding:6px}nav button{padding:4px 7px;font-size:12px}.top{padding:12px 0}.panel{display:flex;padding:15px;gap:16px}.panel section>div{margin-bottom:7px}button{padding:9px 13px}.row{gap:7px}footer{display:block}footer .mono{margin-top:10px;text-align:left}.toolbar{right:8px}h1{width:100%}#caption{font-size:13px}}
+</style></head>
+<body><main>
+<header><div class="row"><span class="brand">ACS<i></i></span><span class="mono">Artisan Cartridge System</span></div><small>F1 &nbsp; / &nbsp; TWIN &nbsp; 01</small></header>
+<div class="top"><h1>Service the middle bay</h1>
+<div class="row"><button id="play">▶ &nbsp; Play cycle</button><button id="sound" aria-pressed="true">Sound on</button><button id="reset">Reset</button></div></div>
+<div class="layout">
+<div class="viewer">
+<nav aria-label="Camera views">
+<button id="stack">Stack</button><button id="witness">Windows</button><button id="inside">Inside</button><button id="keyway">Pin &amp; slot</button><button id="rear">Rear</button>
+</nav>
+<div class="view"><canvas id="canvas" aria-label="Rotatable F1 assembly. Drag to turn, scroll to zoom."></canvas>
+<div class="toolbar"><button id="out" aria-label="Zoom out">−</button><button id="fit">Fit</button><button id="in" aria-label="Zoom in">+</button></div></div>
+<p id="caption"></p>
+</div>
+<div class="panel">
+<section><div><small>01 &nbsp; Catches</small><span class="marks" title="Tray color through each shutter"><i id="markL"></i><i id="markR"></i><output id="marks"></output></span></div>
+<div class="row"><button id="left"></button><button id="right"></button></div></section>
+<section><div><small>02 &nbsp; Fascia</small><output id="where"></output></div>
+<button id="front"></button></section>
+<section><div><small>03 &nbsp; Caddy</small><output id="mm" for="travel"></output></div>
+<input id="travel" type="range" aria-label="Caddy withdrawal in millimetres" min="0" max="232" step="1" value="0">
+<button id="pull"></button></section>
+<div><small>Load a test</small>
+<div class="row tests"><button id="short">4 mm short</button><button id="empty">Empty bay</button></div>
+<p id="notice" role="status" aria-live="polite"></p></div>
+</div></div>
+<footer><p>Drag to orbit. Scroll to zoom. The two clicks are synthesized. The front and caddy have hand support during removal.</p><p class="mono">40 mm pitch &nbsp; / &nbsp; Rigid motion study</p></footer>
+</main>
+<script>
+"use strict";
+__ENGINE__
+const scene=__DATA__;
+__CONTROLS__
+</script></body></html>

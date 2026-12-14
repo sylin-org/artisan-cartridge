@@ -1,0 +1,183 @@
+{
+  "common_limit_mm3": 1e-05,
+  "bodies": 38,
+  "seated_pairs": 703,
+  "clear_samples": 187,
+  "samples_by_destination": {
+    "Seated": 1,
+    "Release A": 14,
+    "Both clear": 14,
+    "Front clear": 17,
+    "Supported at left": 24,
+    "Grip clear": 16,
+    "Fully withdrawn": 8,
+    "Reseat": 24,
+    "Align": 24,
+    "Front seated": 17,
+    "Secure A": 14,
+    "Secure B": 14
+  },
+  "envelope_gaps_mm": {
+    "park_y": 13.22,
+    "tray_x": 25.5,
+    "extracted_y": 12.0
+  },
+  "blocked_mm3": {
+    "left_nose_1": {
+      "housing / leftBolt": 7.2,
+      "deck / leftBolt": 4.2
+    },
+    "left_tray_1": {
+      "deck / leftBolt": 4.2
+    },
+    "left_nose_1_empty": {
+      "housing / leftBolt": 7.2
+    },
+    "right_nose_1": {
+      "housing / rightBolt": 7.2,
+      "deck / rightBolt": 4.2
+    },
+    "right_tray_1": {
+      "deck / rightBolt": 4.2
+    },
+    "right_nose_1_empty": {
+      "housing / rightBolt": 7.2
+    },
+    "tray_1_past_home": {
+      "deck / housing": 16.8
+    },
+    "nose_1_past_home": {
+      "bridge / housing": 78.4,
+      "housing / leftCap": 87.836227,
+      "housing / rightCap": 87.836227
+    },
+    "tray_5_released": {
+      "deck / leftBolt": 4.2,
+      "deck / rightBolt": 4.2
+    }
+  },
+  "short_by_mm": 4,
+  "short_tests": [
+    {
+      "side": "left",
+      "tray_x": -0.3,
+      "clear_mm": 0.7,
+      "blocked_mm3": {
+        "0.9": 0.84,
+        "7": 25.2
+      }
+    },
+    {
+      "side": "right",
+      "tray_x": -0.3,
+      "clear_mm": 0.1,
+      "blocked_mm3": {
+        "0.3": 0.84,
+        "7": 25.2
+      }
+    },
+    {
+      "side": "left",
+      "tray_x": 0,
+      "clear_mm": 0.4,
+      "blocked_mm3": {
+        "0.6": 0.84,
+        "7": 25.2
+      }
+    },
+    {
+      "side": "right",
+      "tray_x": 0,
+      "clear_mm": 0.4,
+      "blocked_mm3": {
+        "0.6": 0.84,
+        "7": 25.2
+      }
+    },
+    {
+      "side": "left",
+      "tray_x": 0.3,
+      "clear_mm": 0.1,
+      "blocked_mm3": {
+        "0.3": 0.84,
+        "7": 25.2
+      }
+    },
+    {
+      "side": "right",
+      "tray_x": 0.3,
+      "clear_mm": 0.7,
+      "blocked_mm3": {
+        "0.9": 0.84,
+        "7": 25.2
+      }
+    }
+  ],
+  "recovery_samples": 45,
+  "seated_float_samples_per_x": 15,
+  "pinless_short_clear_samples": 15,
+  "empty_wall_lock_clear": true,
+  "controls_mm3": {
+    "open_guide_1_past_home": 0.0,
+    "left_103_tongue_vs_post_at_23": 36.0,
+    "left_untrimmed_runner_vs_cap_short": 8.526,
+    "right_103_tongue_vs_post_at_23": 36.0,
+    "right_untrimmed_runner_vs_cap_short": 8.526
+  },
+  "beam_skin_shutter_flag_mm": {
+    "left": {
+      "released": [
+        0.0,
+        2.6,
+        9.0
+      ],
+      "4.9": [
+        0.0,
+        2.6,
+        9.0
+      ],
+      "5.1": [
+        0.0,
+        0.0,
+        9.0
+      ],
+      "locked": [
+        0.0,
+        0.0,
+        9.0
+      ],
+      "locked_empty": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "right": {
+      "released": [
+        0.0,
+        2.6,
+        9.0
+      ],
+      "4.9": [
+        0.0,
+        2.6,
+        9.0
+      ],
+      "5.1": [
+        0.0,
+        0.0,
+        9.0
+      ],
+      "locked": [
+        0.0,
+        0.0,
+        9.0
+      ],
+      "locked_empty": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

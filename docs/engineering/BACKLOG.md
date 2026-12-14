@@ -17,6 +17,8 @@ Status: planning, not validated hardware. User has narrowed the first fabricatio
 
 ## Current workbench
 
+The [TWIN service model](../../engineering/live-01/README.md) integrates two wall bolts, caddy pins, moving shutters and blind guide ends in a 40 mm middle bay. ACS-030 and ACS-070 remain open. The current checks cover one-sided retention, empty and short seating, guide float and sampled motion. For the [paired catches proposal](../adr/proposed-f1-paired-catches.md), compare a corner coupon with and without its replaceable detent. Measure end position, oblique flag visibility, slider drift and the effort to release each side. Test a skewed tray and a jammed side. Keep the independent cap catches, ribbon end locks, board retention and structural qualification separate.
+
 The [lower chamfer study](../../engineering/return-01/README.md) recovers display space inside the existing footprint. For ACS-040, compare the bevel as a finger contact for fascia removal with the separate ribbed pad for caddy withdrawal. Test in a middle bay with both neighbors in place.
 
 For ACS-040 the [deeper fascia study](../../engineering/deep-front/README.md) finds room for a display and transverse cable behind the face. The 8 mm side passage blocks the 10 mm plug gauge. Try a front-accessible disconnect and test pulling to a supported stop with the actual harness.
