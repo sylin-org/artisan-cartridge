@@ -17,6 +17,8 @@ Status: planning, not validated hardware. User has narrowed the first fabricatio
 
 ## Current workbench
 
+The [lower chamfer study](../../engineering/return-01/README.md) recovers display space inside the existing footprint. For ACS-040, compare the bevel as a finger contact for fascia removal with the separate ribbed pad for caddy withdrawal. Test in a middle bay with both neighbors in place.
+
 For ACS-040 the [deeper fascia study](../../engineering/deep-front/README.md) finds room for a display and transverse cable behind the face. The 8 mm side passage blocks the 10 mm plug gauge. Try a front-accessible disconnect and test pulling to a supported stop with the actual harness.
 
 The [long floor study](../../engineering/long-floor/README.md) compares 202 and 216 mm decks on the same guides. For ACS-040, preserve a space under the display for the grip. A deep display clipped the upper corner of the long payload in the 40 mm bay. Check the actual component heights, cable route, lip clearance and grip access before choosing a caddy length.

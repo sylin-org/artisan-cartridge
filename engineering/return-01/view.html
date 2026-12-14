@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACS F1 · The lower chamfer</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#202d31;--muted:#506265;--red:#b63320;--line:#c7d0cb;--paper:#fffefa;--mono:Consolas,monospace}
+body{margin:0;color:var(--ink);background:#f3f3ee;font:16px/1.45 system-ui,sans-serif}
+main{max-width:1200px;margin:auto;padding:20px clamp(12px,4vw,48px)}
+header,nav,section,ul,li,figcaption,.choice,dl div{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header,nav,figcaption,dl div{justify-content:space-between}
+header{border-top:6px solid var(--ink);padding:14px 0;font:bold 13px var(--mono);text-transform:uppercase;letter-spacing:.06em}
+header b{display:inline-block;padding:4px 14px;background:var(--red);color:white;font:bold 16px var(--mono);border-radius:14px 3px;margin-right:8px}
+small,figcaption{color:var(--muted);font:bold 12px var(--mono);text-transform:uppercase;letter-spacing:.05em}
+h1{font-size:clamp(30px,4.4vw,50px);line-height:1.05;letter-spacing:-.055em;margin:10px 0}
+p,footer{color:var(--muted);font-size:15px;margin:8px 0 16px}
+nav{margin:18px 0 14px;gap:12px 20px}
+.choice{gap:5px}
+button{appearance:none;background:var(--paper);color:var(--ink);border:1px solid #aeb8b8;font:bold 14px var(--mono);padding:10px 14px;border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+button:hover{border-color:var(--red)}
+button:focus-visible{outline:3px solid #357cff;outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+article{display:grid;grid-template-columns:minmax(0,2fr) minmax(313px,1fr);border:1px solid var(--line);background:var(--paper)}
+figure{margin:0;display:flex;flex-direction:column;min-width:0;background:#e4e9e7}
+figcaption{padding:10px 14px;background:var(--paper)}
+#overlay{font-size:12px;padding:7px 10px}
+#overlay:before{content:"";display:inline-block;width:20px;margin:0 8px 3px 0;border-top:2px dashed currentColor}
+svg{display:block;width:100%;margin:auto;overflow:hidden}
+svg text{font:bold 2px var(--mono);letter-spacing:.04px;text-anchor:middle}
+.part{stroke-width:.16;stroke-linejoin:round;fill-rule:evenodd}
+ul{margin:0;background:var(--ink);color:white;list-style:none;padding:13px 16px;gap:7px 16px;font-size:13px}
+i{display:block;width:15px;height:10px;border-radius:4px 1px}
+aside{padding:clamp(16px,2vw,26px);border-left:1px solid var(--line)}
+h2{margin:4px 0 8px;font-size:24px;line-height:1.18;letter-spacing:-.04em}
+#metric{padding:14px 16px;background:#e7f1ee;border-left:4px solid #197e74}
+#metric.loss{background:#ffede5;border-color:var(--red)}
+#gain{display:block;font-size:32px;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+dl{margin:18px 0 4px;border-top:1px solid var(--line);font-size:14px}
+dl div{padding:10px 0;border-bottom:1px solid var(--line)}
+dd{margin:0;font:bold 15px var(--mono)}
+footer{margin-top:14px;font-size:13px}
+@media(max-width:850px){article{grid-template-columns:1fr}header{font-size:11px}button{padding:9px}ul{font-size:12px}small,figcaption{font-size:11px}aside{border-left:0}}
+@media(max-width:540px){nav section:first-child{display:grid;grid-template-columns:1fr 1fr;width:100%}svg text{font-size:2.35px}figcaption{padding:9px}button{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<header><span><b>ACS</b> Artisan Cartridge System</span><small>F1 · Fascia study</small></header>
+<h1>The lower chamfer</h1>
+<p>Turn the lower edge back 8 mm over an 8 mm rise. Choose which part of the original profile stays in place.</p>
+<nav aria-label="Compare lower edges">
+  <section data-key="mode" role="group" aria-label="Profile">
+    <button value="stock">Original</button><button value="trim">Keep face</button>
+    <button value="same">Keep depth</button><button value="foot">Keep foot</button>
+  </section>
+  <section><small>Pitch</small><div class="choice" data-key="pitch" role="group" aria-label="Cartridge pitch">
+    <button value="40">40 mm</button><button value="50">50 mm</button>
+  </div></section>
+</nav>
+<article>
+<figure>
+  <figcaption><span>← Front · X = 0</span><button id="overlay">Original outline</button></figcaption>
+  <svg viewBox="-51 -54 98 63" role="img" aria-labelledby="title desc">
+    <title id="title">Centre section through the fascia, grip and board</title>
+    <desc id="desc">The front points left. The lower fascia stays beneath the ribbed grip. The new bevel sweeps back from the leading edge toward the floor.</desc>
+    <defs><pattern id="dots" width="2.5" height="2.5" patternUnits="userSpaceOnUse"><circle r=".09" cx="1.25" cy="1.25" fill="#a5b2af"/></pattern></defs>
+    <rect x="-51" y="-54" width="98" height="63" fill="url(#dots)"/>
+    <g transform="scale(1 -1)">
+      <path id="lower" class="part" fill="#aab8bb" stroke="#8a9999"/>
+      <path id="shell" class="part" fill="#344249" stroke="#202b30"/>
+      <path id="board" class="part" fill="#197e74" stroke="#11665f"/>
+      <path id="floor" class="part" fill="#ed4929" stroke="#962f18"/>
+      <path id="skin" class="part" fill="#647580" stroke="#344249"/>
+      <path id="pack" class="part" fill="#efb449" stroke="#9e651a"/>
+      <path id="wire" class="part" fill="#c4a5f4" stroke="#583993"/>
+      <path id="reference" fill="none" stroke="#16232b" stroke-width=".25" stroke-dasharray="1 .75" stroke-linejoin="round"/>
+    </g>
+    <g fill="white">
+      <text x="34" id="roofName">ROOF</text>
+      <text x="27" y="-20.5">BOARD ENVELOPE</text>
+      <text x="27" y="-2.7">CADDY</text>
+    </g>
+    <g id="bevel" stroke="#a4331f" fill="none" stroke-width=".33">
+      <path id="leader"/>
+      <text x="-48" y="5.8" fill="#922d1a" stroke="none" style="text-anchor:start">8 × 8 mm</text>
+    </g>
+  </svg>
+  <ul>
+    <li><i style="background:#92a3ae"></i>Fascia</li>
+    <li><i style="background:#efb449"></i>10 mm display</li>
+    <li><i style="background:#c4a5f4"></i>Ø6 mm cable gauge</li>
+    <li><i style="background:#31a99b"></i>Board envelope</li>
+    <li><i style="background:#ed4929"></i>Grip and deck</li>
+  </ul>
+</figure>
+<aside aria-live="polite">
+  <small>Compared with original</small>
+  <h2 id="headline"></h2>
+  <p id="summary"></p>
+  <div id="metric"><small>Gross cavity change</small><strong id="gain"></strong></div>
+  <dl>
+    <div><dt>Face advance</dt><dd id="advance"></dd></div>
+    <div><dt>Total depth change</dt><dd id="depthChange"></dd></div>
+    <div><dt>Display to board</dt><dd id="boardGap"></dd></div>
+    <div><dt>Display to cable</dt><dd id="wireGap"></dd></div>
+  </dl>
+</aside>
+</article>
+<footer>CAD sections in millimetres. The cavity change is the gross difference in internal volume. The display moves with the inclined face. Board clearance runs horizontally at Z = 31.2 mm. Cable clearance is measured perpendicular to the display. These rigid gauges leave connector access, cable flex and grip comfort for physical tests.</footer>
+</main>
+<script>
+const data=__DATA__;
+const state={pitch:'40',mode:'same',overlay:true};
+const copy={
+  stock:['Original slope','The inclined face meets the bottom lip directly. This is the reference for all three chamfers.'],
+  trim:['Trim the corner','Keep the face and display in place. Cutting away the lower corner shortens the nose and takes space out of the grip pocket.'],
+  same:['Keep the same depth','Move the face forward until the bend reaches the original tip. The display gains space while the lower edge tucks back.'],
+  foot:['Extend the nose','Hold the bottom corner in place. The bend projects 8 mm farther forward, giving the display the most room.']
+};
+const by=id=>document.getElementById(id);
+const attr=(id,k,v)=>by(id).setAttribute(k,v);
+const text=(id,v)=>by(id).textContent=v;
+const signed=n=>(n>0?'+':'')+n.toFixed(2);
+const buttons=document.querySelectorAll('[data-key] button');
+function render(){
+  const {mode,pitch,overlay}=state;
+  const sample=data[pitch+'-'+mode],stock=mode==='stock';
+  for(const b of buttons)b.setAttribute('aria-pressed',state[b.parentElement.dataset.key]===b.value);
+  by('overlay').disabled=stock;
+  attr('overlay','aria-pressed',overlay&&!stock);
+  attr('reference','d',data[pitch+'-stock'].paths.skin);
+  attr('reference','display',overlay&&!stock?'inline':'none');
+  for(const id of ['skin','pack','board','wire','floor','shell','lower'])attr(id,'d',sample.paths[id]);
+  attr('roofName','y',2.7-Number(pitch));
+  attr('bevel','display',stock?'none':'inline');
+  const mid=-36+22*8.4/Number(pitch)-sample.advance+4;
+  attr('leader','d','M-38 5L'+(mid-3)+' -1L'+mid+' -4.4');
+  text('headline',copy[mode][0]);
+  text('summary',copy[mode][1]);
+  by('metric').className=sample.gain<0?'loss':'';
+  text('gain',signed(sample.gain)+' cm³');
+  text('advance',sample.advance.toFixed(2)+' mm');
+  text('depthChange',signed(sample.depthChange)+' mm');
+  for(const id of ['boardGap','wireGap'])text(id,sample[id].toFixed(2)+' mm');
+}
+for(const b of buttons)b.onclick=()=>{state[b.parentElement.dataset.key]=b.value;render()};
+by('overlay').onclick=()=>{state.overlay=!state.overlay;render()};
+render();
+</script>
+</body>
+</html>

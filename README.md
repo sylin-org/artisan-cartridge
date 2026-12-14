@@ -18,6 +18,8 @@ Artisan Cartridge System (ACS) is a family of printable, repairable enclosures f
 
 **Follow the cable.** [Vary the fascia depth](engineering/deep-front/README.md) while the caddy stays put. Look from the side and above to see where the display, cable and plug fit.
 
+**Turn the lower edge under.** [Compare three chamfers](engineering/return-01/README.md) and see how a change in the silhouette can free up room behind the screen at the same overall depth.
+
 ## Give the switch a good home
 
 That little Ethernet switch under your desk already does its job beautifully. Imagine giving its board a fitted tray, a backplate that lines up with its ports, and eight small windows that carry its own lights to the front. Now it looks like it was born next to your computer.
