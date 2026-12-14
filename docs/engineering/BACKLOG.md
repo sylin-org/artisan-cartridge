@@ -17,6 +17,8 @@ Status: planning, not validated hardware. User has narrowed the first fabricatio
 
 ## Current workbench
 
+The creator prefers [Ribbon 01](../../engineering/ribbon-01/README.md) for the F1 side treatment. Keep the paired marks and small LOCK beside the tip. Remove the separate release and use a pull-through detent. For ACS-030 and ACS-050, try the 32 mm sample tail against the 35 mm track. Measure seating, accidental rearward withdrawal, wear and sensitivity to print orientation. The [proposal](../adr/proposed-f1-ribbon-detent.md) leaves the positive axial retention criterion open. The push-release versions below remain controls.
+
 For ACS-030 and ACS-040, [Grille 01](../../engineering/grille-01/README.md) integrates the two chevrons into the sliding catch. Test grip on its flush face, return, capture and reading the marks with one shoe disengaged. The front gauge cleared all 31 wraparound slots. The upper lip obstructed the straight vertical probes over TWIN and the tray grip also crossed six. Check rib stiffness and print orientation, then compare flow resistance with a real harness, filter and neighboring bay. [Exterior proposal](../adr/proposed-f1-wrap-grille.md).
 
 For ACS-040 the [short pad comparison](../../engineering/pad-01/README.md) favors the 19 mm five-rib pad and a small mouth bevel. Before choosing it, check the thin rear rim, assembly of the covered stem, spring return, comfort and side access. The separate tray catch remains open.
