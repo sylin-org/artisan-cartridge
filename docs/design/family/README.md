@@ -6,6 +6,8 @@
 
 What should survive when the computer inside changes? Start with the machine you can feel under your hand. The seam tells you what opens. The grip tells you where to pull. A worn catch has a part number. A different maker can give the next board a home in the same shell.
 
+[Listen to the two fascia catches](../sound/Fascia.wav). A light brush as the centre settles between the caps, a crisp click on the left, then a fuller one on the right. This [synthesized stereo sketch](../sound/clicks.py) imagines one left-to-right press. Try the reverse order on an inert prototype. Does the fuller sound follow whichever side seats last? Each side should only click and raise its own marker when its catch engages. The separate bridge latch still has its own job.
+
 These are design intentions and experiments for review. The nine illustrations are AI-generated concept art. Click a picture for its original PNG. The [checksum list](SHA256SUMS) identifies the originals. Use the [engineering records](../../engineering/START_HERE.md) for geometry and evidence.
 
 ## The smallest useful standard
