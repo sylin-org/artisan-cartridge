@@ -2,7 +2,7 @@
 
 **ACS design notebook 01 · 13 December 2026**
 
-[Project](../../../README.md) · [Genesis](../GENESIS.md) · [Original gallery](../genesis/README.md) · [Front-service proposal](../../adr/proposed-f1-front-service.md)
+[Project](../../../README.md) · [Genesis](../GENESIS.md) · [Original gallery](../genesis/README.md) · [Front-service proposal](../../adr/proposed-f1-front-service.md) · [Industrial design review](../reviews/01/README.md)
 
 What should survive when the computer inside changes? Start with the machine you can feel under your hand. The seam tells you what opens. The grip tells you where to pull. A worn catch has a part number. A different maker can give the next board a home in the same shell.
 
