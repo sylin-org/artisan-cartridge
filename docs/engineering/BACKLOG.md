@@ -17,6 +17,8 @@ Status: planning, not validated hardware. User has narrowed the first fabricatio
 
 ## Current workbench
 
+For ACS-030 and ACS-040, [Grille 01](../../engineering/grille-01/README.md) integrates the two chevrons into the sliding catch. Test grip on its flush face, return, capture and reading the marks with one shoe disengaged. The front gauge cleared all 31 wraparound slots. The upper lip obstructed the straight vertical probes over TWIN and the tray grip also crossed six. Check rib stiffness and print orientation, then compare flow resistance with a real harness, filter and neighboring bay. [Exterior proposal](../adr/proposed-f1-wrap-grille.md).
+
 For ACS-040 the [short pad comparison](../../engineering/pad-01/README.md) favors the 19 mm five-rib pad and a small mouth bevel. Before choosing it, check the thin rear rim, assembly of the covered stem, spring return, comfort and side access. The separate tray catch remains open.
 
 The [pressure cap and ribbon experiment](../../engineering/line-01/README.md) separates front retention from the caddy and proposes a flush track. ACS-030 now has a positive axial obstruction in a sampled rigid model. Next test the tooth keeper, spring, tolerance stack, one-shoe false engagement and a jammed key. For ACS-040 compare front access to a side pressure tab between horizontal neighbors. For ACS-070 restore independent caddy retention and short-seat indication. [Decision still open](../adr/proposed-f1-side-index.md).

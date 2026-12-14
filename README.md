@@ -10,9 +10,13 @@ Artisan Cartridge System (ACS) is a family of printable, repairable enclosures f
 
 [Explore the designs](docs/design/family/README.md) · [Browse the original six studies](docs/design/genesis/README.md) · [Start engineering](docs/engineering/START_HERE.md)
 
-**Watch the two arrows meet.** [Try the side releases and flush ribbons](engineering/line-01/README.md). The ivory tips show where to stop. The little tooth at the top rises to complete the diagonal. [See the last 17 mm with sound](engineering/line-01/Click.mp4).
+**Follow the grille around the corner.** [Compare three F1 fronts](engineering/grille-01/README.md) and [operate the stack](engineering/grille-01/Grille.html). The middle TWIN has a bank of slots above each board position. The front openings remain clear under the next cartridge.
 
-[![CAD close-up of the pressure cap, paired registration arrows and raked LOCK lettering](engineering/line-01/Detail.png)](engineering/line-01/README.md)
+[![CAD comparison of a right-hand wraparound grille, the twin grille and a closed front](engineering/grille-01/Grille.png)](engineering/grille-01/README.md)
+
+**Watch the two arrows meet.** The ivory tips show where to stop. The chevrons on the moving catch then rise into line with LOCK. [See the last 17 mm with sound](engineering/grille-01/Click.mp4) or [compare the earlier separate tooth](engineering/line-01/README.md).
+
+[![CAD close-up showing one ribbon raised and one held down with both pairs of triangles aligned](engineering/grille-01/Detail.png)](engineering/grille-01/README.md)
 
 **Service the middle cartridge.** [Operate an F1 TWIN](engineering/live-01/README.md) or [watch the 12-second cycle](engineering/live-01/Service.mp4). Release either catch first, remove the whole front and pull both boards out between two stationary neighbors. Try closing it with the caddy 4 mm short. Then try an empty bay and watch the two little windows.
 

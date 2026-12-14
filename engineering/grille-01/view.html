@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACS / F1 TWIN · Around the corner</title>
+<style>
+:root{--paper:#f4f2e9;--ink:#202d33;--red:#cc361b;--dim:#51616a;--rule:#c4c9c4;--gold:#ffc474}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,sans-serif}
+main{max-width:1560px;margin:auto;padding:clamp(13px,2.5vw,36px)}
+header,footer,.row,.views,.bar,.data,.track{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding-bottom:17px;border-bottom:3px solid var(--ink)}
+.brand{font:italic 950 35px/.94 Arial,sans-serif;letter-spacing:-.085em}
+.brand i{display:inline-block;width:.38em;height:.76em;background:var(--red);transform:skew(-16deg);margin-inline:9px 17px;box-shadow:5px 0 var(--paper),10px 0 var(--red)}
+small,output,.mono,.index{font:600 12px/1.4 "Cascadia Mono",Consolas,monospace;letter-spacing:.065em;text-transform:uppercase}
+.bar{padding:18px 0}
+h1{margin:0;font-size:clamp(25px,2.7vw,38px);letter-spacing:-.04em;line-height:1.12}
+button{font:650 14px/1.2 "Segoe UI",system-ui,sans-serif;cursor:pointer;border:1px solid var(--rule);border-radius:5px;background:#fffdf7;padding:10px 14px;color:inherit;min-height:39px}
+button:hover{background:#ece9e0;border-color:#495961}
+button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #099c86;outline-offset:3px}
+canvas:focus-visible{outline-offset:-4px}
+button:disabled{opacity:.38;cursor:default}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:16px}
+.stage{display:flex;flex-direction:column;border-radius:8px;overflow:hidden;background:#e6e5dd;border:1px solid #c9c9be}
+.views{padding:10px;flex-wrap:wrap}
+.views .row{gap:3px;flex-wrap:wrap}
+.views button{min-height:34px;padding:6px 11px;border-color:transparent;background-color:transparent}
+.views button:hover{border-color:#93a1a3}
+.views button[aria-pressed=true]{background:var(--ink)}
+.views .zoom button{background:#faf9f1cf;min-width:34px;padding:6px}
+.viewport{position:relative;flex:1;min-height:clamp(325px,50vh,810px);background:radial-gradient(ellipse,#f9f9f3 1%,#e6e5dd 73%)}
+canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;filter:drop-shadow(0 13px 13px #14232727)}
+canvas:active{cursor:grabbing}
+.under{padding:12px 16px;color:#44545a;font-size:13px;min-height:45px}
+.deck{background:#243239;color:white;padding:20px;display:flex;flex-direction:column;border-radius:8px}
+.deck small{color:#b5c5c7}
+.chapters{margin:13px 0 18px;display:grid;gap:7px}
+.chapters button{display:flex;align-items:center;gap:14px;background:#33434a;color:#f6f5ed;border:1px solid #526268;padding:14px;text-align:left;font-size:16px;letter-spacing:-.015em}
+.chapters button:hover{border-color:#e0e5de}
+.chapters button[aria-pressed=true]{background:#f1eee4;color:var(--ink)}
+.chapters button[aria-pressed=true] .index{color:var(--red)}
+.chapters button:after{content:"▶";font-size:11px;margin-left:auto;opacity:.75}
+.index{color:var(--gold);font-size:14px}
+.mark{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #65757b;padding-top:15px}
+.mark b{font-size:20px;letter-spacing:-.02em}
+.mark output{color:var(--gold);text-align:right}
+#explain{margin:8px 0 18px;color:#d9e0de;font-size:14px;min-height:4.4em}
+.instruments{margin-top:auto}
+.track{gap:6px;border-top:1px solid #65757b;padding-top:16px}
+.track button{flex:1;min-height:39px;border:0;background:#415259;color:white}
+.track button:enabled:hover{background:#5d717a}
+.track #play{flex:3;background:#d63c20}
+.track #play:hover{background:#ef492d}
+input{accent-color:var(--gold);width:100%;margin:15px 0 8px;cursor:ew-resize}
+.data{gap:5px}
+.data output{font-size:11px;letter-spacing:.035em}
+.data output:first-child{color:#b5c5c7}
+footer{margin-top:16px;padding-top:11px;border-top:1px solid var(--rule);font-size:13px;color:var(--dim)}
+footer .mono{font-size:11px;text-align:right}
+@media(max-width:940px){.layout{grid-template-columns:minmax(0,1fr)}.viewport{min-height:clamp(265px,42vh,530px)}.deck{display:grid;grid-template-columns:1fr 1fr;gap:14px}.chapters{margin-bottom:0}.mark{border:0;padding-top:0}#explain{min-height:0;margin-bottom:10px}.details{display:flex;flex-direction:column}.track{padding-top:10px}}
+@media(min-width:941px){.details{display:flex;flex-direction:column;flex:1}}
+@media(max-width:630px){header .row small{display:none}.deck{display:flex;padding:14px;gap:13px}.chapters{grid-template-columns:repeat(3,1fr);gap:5px;margin-top:8px}.chapters button{display:block;padding:8px 6px;font-size:13px;line-height:1.3;text-align:center}.index{display:block;font-size:12px}.chapters button:after{content:none}.views{padding:6px;gap:4px}.views button{font-size:12px;padding:6px 9px}.views .zoom button{min-width:29px}.under{padding:10px 12px}.bar{padding:12px 0;flex-wrap:wrap;gap:8px}.bar .row{gap:5px}.bar button{font-size:13px;min-height:35px;padding:6px 9px}.mark b{font-size:18px}footer{display:block}footer .mono{text-align:left;margin-top:8px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="row"><span class="brand">ACS<i></i></span><small>Artisan Cartridge System</small></div><small>F1 &nbsp; / &nbsp; TWIN &nbsp; · &nbsp; GRILLE 01</small></header>
+<div class="bar"><h1>Around the corner</h1><div class="row"><button id="sound" aria-label="Play synthetic clicks" aria-pressed="true">Sound on</button><button id="reset">Reset</button></div></div>
+<div class="layout">
+<section class="stage" aria-label="3D inspection">
+<nav class="views" aria-label="Camera">
+<div class="row"><button id="stack">Stack</button><button id="grille">Grille</button><button id="side">Side</button><button id="hook">Hook</button><button id="inside">Inside</button></div>
+<div class="row zoom"><button id="out" aria-label="Zoom out">−</button><button id="fit">Fit</button><button id="in" aria-label="Zoom in">+</button></div>
+</nav>
+<div class="viewport"><canvas id="canvas" tabindex="0" aria-label="Three-cartridge CAD model. Drag or use the arrow keys to orbit. Scroll to zoom." aria-describedby="caption"></canvas></div>
+<div class="under" id="caption" aria-live="polite"></div>
+</section>
+<section class="deck" aria-label="Guided motion">
+<div>
+<small>Play a sequence</small>
+<div class="chapters">
+<button id="caps"><span class="index">01</span>Press the caps</button>
+<button id="ribbon"><span class="index">02</span>Seat the ribbon</button>
+<button id="caddy"><span class="index">03</span>Slide out TWIN</button>
+</div>
+</div>
+<div class="details">
+<div class="mark"><b id="label"></b><output id="distance"></output></div>
+<p id="explain" aria-live="polite"></p>
+<div class="instruments">
+<div class="track">
+<button id="prev" aria-label="Previous position">◀</button>
+<button id="play">Play</button>
+<button id="next" aria-label="Next position">▶</button>
+</div>
+<input id="scrub" type="range" aria-label="Frame within sequence" step="1">
+<div class="data"><output id="frame" for="scrub"></output><output id="elapsed"></output></div>
+</div>
+</div>
+</section>
+</div>
+<footer><div>Drag or use the arrow keys on the model to orbit. Scroll to zoom. Step through the motion to hear the synthesized clicks.</div><div class="mono">40 mm pitch &nbsp; / &nbsp; Rigid motion study</div></footer>
+</main>
+<script>
+"use strict";
+__ENGINE__
+const scene=__DATA__;
+const $=id=>document.getElementById(id), canvas=$("canvas");
+// Shade recesses in a dead-on side view. Sharing the part's name and vertex
+// list preserves visibility, position and the exported triangles.
+const surfaces=scene.parts.flatMap(p=>{
+  const channel=["upperShell","lowerShell","housing"].includes(p.name);
+  const pad=p.name.endsWith("Hook"), key=p.name.endsWith("Key");
+  if(!channel&&!pad&&!key) return [p];
+  const x=channel?109.3:pad?108.9:109.6;
+  const wall=[],scribe=[];
+  for(const tri of p.faces){
+    const bottom=tri.every(i=>Math.abs(Math.abs(p.vertices[i][0])-x)<.0001);
+    (bottom?scribe:wall).push(tri);
+  }
+  return [{...p,faces:wall},{...p,faces:scribe,color:channel?"#10181c":pad?"#e98628":"#913412"}];
+});
+const stage=createStage(canvas,surfaces), keys=scene.poses;
+const views={
+  stack:[.62,.42,"Compare the single grille on top, the twin grilles in the middle and the closed fascia below. Select Grille for a closer look."],
+  grille:[.36,.44,"The slots turn down the sloped face. The front openings stay exposed under the next cartridge. Cooling performance is untested."],
+  side:[Math.PI/2,0,"The ivory triangles show where the ribbon stops. The chevrons rise into line with LOCK when the catch seats."],
+  hook:[1.17,.96,"Right hook from above. The case and right cap are hidden to expose the hook and pressure pad."],
+  inside:[.51,1.02,"The fixed shell, neighboring cases and ribbons are hidden. The hooks travel with the fascia."]
+};
+const chapters={
+  caps:[1,82,"side"],
+  ribbon:[82,220,"side"],
+  caddy:[220,436,"stack"]
+};
+const notes={
+  1:"Squeeze both five-rib pads inward. Each 19 mm pad releases a hook in the side wall.",
+  14:"Both hooks can pass through the wall openings. Switch to Hook to see the pressure pad and tip.",
+  42:"The entire fascia comes forward with both hooks. The tray stays home.",
+  70:"The front is back in place. The pads are still pressed inward.",
+  82:"The two hooks have moved outward into the side walls. This click belongs to the fascia.",
+  100:"The two chevrons drop 2 mm with the catch. The triangles still match, but the ribbon can now slide back.",
+  120:"The ribbon is 5 mm short. The triangles are apart and the catch cannot rise.",
+  163:"The lower right ribbon is clear. Slide it toward the front, following the two chevrons.",
+  208:"The triangles match. The chevrons still sit below LOCK. Step forward once to see the catch rise.",
+  220:"The chevrons line up with LOCK and the triangles match. The ribbon is home and the catch is up.",
+  242:"Both hooks have cleared their shoulders. Now the front can move straight out.",
+  265:"The grip is exposed. Carry the front to the left to make space for the tray.",
+  288:"The entire front is aside. The boards, sockets and backplate can travel together.",
+  333:"The whole caddy is clear of the middle bay. The neighboring cartridges stay still.",
+  378:"Both runners are back at their stops. The front is still separate.",
+  401:"Bring the fascia back in line with the shell and keep both pads pressed.",
+  424:"The fascia has reached the shell. Let the two hooks move outward.",
+  436:"The side hooks hold the fascia. Seating the caddy is a separate check."
+};
+let chapter,first,last,frame,mode,yaw,pitch,zoom,timer=0,enabled=true;
+const clips=typeof Audio==="undefined"?[]:scene.sound.map(uri=>new Audio(uri));
+function strike(at){
+  const clip=clips[at===220?1:0];
+  if(!enabled||!clip) return;
+  clip.currentTime=0;
+  clip.play().catch(()=>{$("sound").textContent="Audio unavailable";});
+}
+// The same piecewise linear translations that drive the CAD review.
+function sample(t){
+  const hi=keys.findIndex(k=>k.frame>=t);
+  if(keys[hi].frame===t) return keys[hi].offsets;
+  const a=keys[hi-1],b=keys[hi],q=(t-a.frame)/(b.frame-a.frame);
+  const out={};
+  for(const [g,p] of Object.entries(a.offsets))
+    out[g]=p.map((x,i)=>x+(b.offsets[g][i]-x)*q);
+  return out;
+}
+for(const p of scene.parts){
+  p.limits=[0,1,2].map(i=>{
+    let lo=Infinity,hi=-Infinity;
+    for(const v of p.vertices){lo=Math.min(lo,v[i]);hi=Math.max(hi,v[i]);}
+    return [lo,hi];
+  });
+}
+function draw(){
+  const o=sample(frame), hidden=new Set(),aspect=canvas.clientWidth/(canvas.clientHeight||1);
+  const c=Math.cos(yaw),s=Math.sin(yaw),v=Math.cos(pitch),u=Math.sin(pitch);
+  let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;
+  for(const p of scene.parts){
+    if((mode==="inside"||mode==="hook")&&(["fixed","rail","tooth"].includes(p.group)||
+      (mode==="hook"&&p.name==="rightCap"))){
+      hidden.add(p.name); continue;
+    }
+    const [x,y,z]=o[p.group];
+    for(const i of p.limits[0]) for(const j of p.limits[1]) for(const k of p.limits[2]){
+      const a=(i+x)*c+(j+y)*s,b=(-(i+x)*s+(j+y)*c)*u+(k+z)*v;
+      x0=Math.min(x0,a);x1=Math.max(x1,a);y0=Math.min(y0,b);y1=Math.max(y1,b);
+    }
+  }
+  const a=(x0+x1)/2,b=(y0+y1)/2;
+  let center=[c*a-s*u*b,s*a+c*u*b,v*b],span=1.10*Math.max(x1-x0,(y1-y0)*aspect);
+  if(mode==="grille"){
+    // Follow the right bank on the removable cassette as the fascia comes off.
+    center=[47+o.nose[0],-14+o.nose[1],49];
+    span=Math.max(164,118*aspect);
+  }
+  if(mode==="side"){
+    // Include the fixed triangle as the ribbon retreats, then close in on the click.
+    const lock=chapter==="ribbon",front=lock?17:-43+o.nose[1],rear=98+o.rail[1];
+    center=[109,(front+rear)/2,lock?4:20];
+    span=Math.max((rear-front)*1.035,(lock?45:77)*aspect);
+  }
+  if(mode==="hook"){
+    center=[104+o.nose[0],4+o.nose[1],20];span=Math.max(88,47*aspect);
+  }
+  stage.draw(o,{yaw,pitch,zoom,center,span,hidden});
+}
+function refresh(){
+  const key=keys.filter(k=>k.frame<=frame).at(-1);
+  const o=sample(frame),mm=n=>Math.abs(n).toFixed(1)+" mm";
+  $("label").textContent=key.label;
+  $("explain").textContent=notes[key.frame];
+  if(frame===first&&chapter==="ribbon") $("explain").textContent="Watch the two ivory chevrons. The paddle carries them down as it releases the lower right ribbon.";
+  if(frame===first&&chapter==="caddy") $("explain").textContent="Remove the fascia and withdraw the TWIN caddy. Both side ribbons remain in place.";
+  $("distance").textContent=chapter==="ribbon"?
+    (o.rail[1]?mm(o.rail[1])+" back":mm(o.tooth[2])+" down"):
+    (o.tray[1]?mm(o.tray[1])+" out":o.nose[0]?mm(o.nose[0])+" left":
+     o.nose[1]?mm(o.nose[1])+" out":mm(o.right[0]-o.nose[0])+" in");
+  $("prev").disabled=frame===first;$("next").disabled=frame===last;
+  $("scrub").value=frame;
+  $("frame").textContent="Frame "+frame+" / "+last;
+  $("elapsed").textContent=((frame-first)/scene.fps).toFixed(2)+" s";
+  $("play").textContent=timer?"Pause":frame===last?"Replay":frame===first?"Play":"Resume";
+  draw();
+}
+function camera(which){
+  mode=which;zoom=1;
+  [yaw,pitch,$("caption").textContent]=views[which];
+  for(const id of Object.keys(views)) $(id).setAttribute("aria-pressed",id===which);
+  draw();
+}
+function stop(){
+  if(timer) cancelAnimationFrame(timer);
+  timer=0;
+}
+function seek(t,click=false){
+  const prev=frame;
+  frame=Math.min(last,Math.max(first,Math.round(t)));
+  if(click) for(const f of [82,220,436]) if(prev<f&&frame>=f) strike(f);
+  refresh();
+}
+function play(){
+  if(timer){stop();refresh();return;}
+  if(frame===last) frame=first;
+  const start=performance.now(),from=frame;
+  function tick(now){
+    const next=from+Math.floor((now-start)*scene.fps/1000);
+    timer=next<last?requestAnimationFrame(tick):0;
+    if(next!==frame) seek(next,true);
+  }
+  timer=requestAnimationFrame(tick); refresh();
+}
+function select(id,start=true){
+  stop();chapter=id;
+  [first,last]=chapters[id];frame=first;
+  $("scrub").min=first;$("scrub").max=last;
+  for(const name of Object.keys(chapters)) $(name).setAttribute("aria-pressed",name===id);
+  camera(start?chapters[id][2]:"stack");
+  if(start) play(); else refresh();
+}
+for(const id of Object.keys(chapters)) $(id).onclick=()=>select(id);
+for(const id of Object.keys(views)) $(id).onclick=()=>camera(id);
+$("reset").onclick=()=>select("caps",false);
+$("scrub").oninput=()=>{stop();seek(Number($("scrub").value));};
+$("play").onclick=play;
+$("prev").onclick=()=>{stop();seek(keys.filter(k=>k.frame<frame).at(-1)?.frame??first);};
+$("next").onclick=()=>{stop();seek(keys.find(k=>k.frame>frame)?.frame??last,true);};
+$("sound").onclick=()=>{
+  enabled=!enabled;
+  $("sound").setAttribute("aria-pressed",enabled);
+  $("sound").textContent=enabled?"Sound on":"Sound off";
+};
+function magnify(m){zoom=Math.min(5,Math.max(.5,zoom*m));draw();}
+$("in").onclick=()=>magnify(1.25);$("out").onclick=()=>magnify(.8);
+$("fit").onclick=()=>camera(mode);
+let drag;
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch];};
+canvas.onpointermove=e=>{
+  if(!drag) return;
+  yaw=drag[2]+(e.clientX-drag[0])*.009;
+  pitch=Math.max(-1.56,Math.min(1.56,drag[3]+(e.clientY-drag[1])*.009));
+  draw();
+};
+canvas.onlostpointercapture=()=>{drag=null;};
+canvas.onkeydown=e=>{
+  const delta={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowDown:[0,-.12],ArrowUp:[0,.12]}[e.key];
+  if(!delta)return;
+  e.preventDefault();
+  yaw+=delta[0];pitch=Math.max(-1.56,Math.min(1.56,pitch+delta[1]));
+  draw();
+};
+canvas.onwheel=e=>{e.preventDefault();magnify(Math.exp(-e.deltaY*.001));};
+window.addEventListener("resize",draw);
+select("caps",false);
+</script>
+</body>
+</html>
